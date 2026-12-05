@@ -60,7 +60,7 @@
         .font-cinzel { font-family: 'Cinzel', serif; }
         .font-serif { font-family: 'Cormorant Garamond', serif; }
 
-        /* Full-Bleed Cosmic Exploration Backdrop */
+        /* Full-Bleed Cosmic + Winter Solstice Nocturne Backdrop */
         #cosmic-backdrop {
             position: fixed;
             inset: 0;
@@ -69,12 +69,13 @@
             z-index: 0;
             pointer-events: none;
             background:
-                radial-gradient(ellipse 80% 60% at 20% 25%, rgba(28, 42, 92, 0.38) 0%, transparent 65%),
-                radial-gradient(ellipse 70% 55% at 80% 70%, rgba(72, 46, 18, 0.28) 0%, transparent 65%),
-                radial-gradient(ellipse 90% 80% at 50% 50%, rgba(11, 16, 38, 0.72) 0%, #020308 100%);
+                radial-gradient(ellipse 80% 60% at 18% 22%, rgba(30, 56, 112, 0.38) 0%, transparent 65%),
+                radial-gradient(ellipse 72% 58% at 82% 28%, rgba(138, 32, 48, 0.16) 0%, transparent 66%),
+                radial-gradient(ellipse 75% 60% at 78% 76%, rgba(110, 78, 22, 0.28) 0%, transparent 65%),
+                radial-gradient(ellipse 92% 82% at 50% 50%, rgba(11, 18, 42, 0.74) 0%, #020308 100%);
         }
 
-        /* Interactive Constellation & Starlight Trail Canvas */
+        /* Interactive Constellation, Snow & Starlight Trail Canvas */
         #starlight-trail-canvas {
             position: fixed;
             inset: 0;
@@ -100,9 +101,9 @@
             z-index: 10;
             background: linear-gradient(
                 180deg,
-                rgba(4, 6, 16, 0.0) 0%,
-                rgba(5, 8, 20, 0.40) 50%,
-                rgba(4, 6, 16, 0.0) 100%
+                rgba(4, 7, 18, 0.0) 0%,
+                rgba(6, 10, 24, 0.42) 50%,
+                rgba(4, 7, 18, 0.0) 100%
             );
         }
 
@@ -112,16 +113,16 @@
             background: linear-gradient(
                 90deg,
                 transparent 0%,
-                rgba(240, 210, 120, 0.08) 20%,
-                rgba(240, 210, 120, 0.28) 50%,
-                rgba(240, 210, 120, 0.08) 80%,
+                rgba(240, 210, 120, 0.08) 18%,
+                rgba(240, 210, 120, 0.32) 50%,
+                rgba(240, 210, 120, 0.08) 82%,
                 transparent 100%
             );
         }
 
         /* Liquid Gold Shimmer Text */
         .gold-gradient-text {
-            background: linear-gradient(135deg, #fff2c6 0%, #f0d278 40%, #c49a2a 70%, #fbf0b9 100%);
+            background: linear-gradient(135deg, #fff5d1 0%, #f0d278 38%, #c99b2e 68%, #fbf0b9 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -143,8 +144,8 @@
 
         .hero-3d-emblem {
             position: relative;
-            width: 240px;
-            height: 240px;
+            width: 244px;
+            height: 244px;
             margin: 0 auto;
             transform-style: preserve-3d;
             cursor: grab;
@@ -153,8 +154,8 @@
 
         @media (min-width: 640px) {
             .hero-3d-emblem {
-                width: 290px;
-                height: 290px;
+                width: 294px;
+                height: 294px;
             }
         }
 
@@ -172,22 +173,23 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            border: 1.5px solid rgba(240, 210, 120, 0.65);
+            border: 1.5px solid rgba(240, 210, 120, 0.68);
             box-shadow:
-                0 0 55px rgba(240, 210, 120, 0.24),
-                inset 0 0 36px rgba(240, 210, 120, 0.16);
+                0 0 58px rgba(240, 210, 120, 0.25),
+                inset 0 0 38px rgba(240, 210, 120, 0.16);
         }
 
         .hero-3d-front {
             background:
+                radial-gradient(circle at 50% 45%, rgba(255, 248, 224, 0.14) 0%, transparent 62%),
                 radial-gradient(circle at 30% 25%, rgba(251, 240, 185, 0.18) 0%, transparent 55%),
-                radial-gradient(circle at 75% 75%, rgba(26, 44, 98, 0.42) 0%, rgba(5, 7, 16, 0.88) 78%);
+                radial-gradient(circle at 75% 75%, rgba(26, 44, 98, 0.46) 0%, rgba(5, 7, 16, 0.90) 80%);
             transform: translateZ(16px);
         }
 
         .hero-3d-back {
             background:
-                radial-gradient(circle at 70% 30%, rgba(240, 210, 120, 0.20) 0%, transparent 55%),
+                radial-gradient(circle at 70% 30%, rgba(240, 210, 120, 0.22) 0%, transparent 55%),
                 radial-gradient(circle at 30% 70%, rgba(168, 129, 24, 0.24) 0%, rgba(4, 6, 14, 0.92) 80%);
             transform: rotateY(180deg) translateZ(16px);
         }
@@ -196,9 +198,25 @@
             position: absolute;
             inset: 6px;
             border-radius: 9999px;
-            border: 1px dashed rgba(240, 210, 120, 0.35);
+            border: 1px dashed rgba(240, 210, 120, 0.36);
             transform: translateZ(0px);
             pointer-events: none;
+        }
+
+        .mz-cloud-emblem-img {
+            width: 148px;
+            height: 148px;
+            object-fit: cover;
+            border-radius: 9999px;
+            mix-blend-mode: screen;
+            filter: contrast(1.16) brightness(1.04) drop-shadow(0 0 18px rgba(240, 210, 120, 0.42));
+        }
+
+        @media (min-width: 640px) {
+            .mz-cloud-emblem-img {
+                width: 174px;
+                height: 174px;
+            }
         }
 
         /* 3D Tilt Cards + Specular Foil Sheen */
@@ -206,8 +224,8 @@
             transform-style: preserve-3d;
             will-change: transform;
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
-            border: 1px solid rgba(240, 210, 120, 0.22);
-            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.48), 0 0 22px rgba(240, 210, 120, 0.07);
+            border: 1px solid rgba(240, 210, 120, 0.24);
+            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.50), 0 0 24px rgba(240, 210, 120, 0.08);
         }
 
         .tilt-card-3d:hover {
@@ -282,14 +300,14 @@
 
         /* Glassmorphism Ultra Luxury */
         .glass-header {
-            background: rgba(3, 5, 14, 0.62);
+            background: rgba(3, 6, 16, 0.66);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
-            border-bottom: 1px solid rgba(240, 210, 120, 0.16);
+            border-bottom: 1px solid rgba(240, 210, 120, 0.18);
         }
 
         .glass-card {
-            background: linear-gradient(145deg, rgba(10, 13, 28, 0.58) 0%, rgba(5, 7, 16, 0.74) 100%);
+            background: linear-gradient(145deg, rgba(11, 15, 32, 0.60) 0%, rgba(5, 8, 18, 0.76) 100%);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
         }
@@ -308,8 +326,8 @@
 
         /* Digital Wax Seal Stamp */
         .wax-seal {
-            background: radial-gradient(circle, #b8860b 0%, #8b0000 70%, #4a0000 100%);
-            box-shadow: 0 0 20px rgba(184, 134, 11, 0.6), inset 0 0 10px rgba(0,0,0,0.8);
+            background: radial-gradient(circle, #c8961e 0%, #7d1222 72%, #3d060e 100%);
+            box-shadow: 0 0 22px rgba(240, 210, 120, 0.55), inset 0 0 10px rgba(0,0,0,0.8);
             border: 2px solid #ffd700;
         }
 
@@ -320,12 +338,12 @@
 <body class="antialiased selection:bg-gold selection:text-obsidian relative">
     <div id="google_translate_element" style="display:none"></div>
 
-    <!-- FULL-BLEED COSMIC EXPLORATION DYNAMIC BACKDROP -->
+    <!-- FULL-BLEED COSMIC + WINTER NOCTURNE DYNAMIC BACKDROP -->
     <div id="cosmic-backdrop">
         <canvas id="cosmic-canvas" class="w-full h-full block"></canvas>
     </div>
 
-    <!-- STARLIGHT CURSOR TRAIL & CONSTELLATION WEB OVERLAY -->
+    <!-- STARLIGHT, WINTER SNOWFALL & CONSTELLATION WEB OVERLAY -->
     <canvas id="starlight-trail-canvas"></canvas>
 
     <!-- GLASS SHATTER FRAGMENT OVERLAY -->
@@ -368,7 +386,7 @@
             <!-- Brand Emblem & Logo -->
             <a href="#" class="flex items-center space-x-3 group shrink-0">
                 <div class="relative">
-                    <img src="./LOGO.jpg" alt="Maison Zoria Emblem" class="h-10 w-10 object-cover rounded-full border border-gold/60 group-hover:border-gold transition-all duration-500 shadow-[0_0_15px_rgba(240,210,120,0.3)]" onerror="this.onerror=null; this.src='https://placehold.co/100x100/030304/f0d278?text=MZ';">
+                    <img src="./LOGO.PNG" alt="Maison Zoria Emblem" class="h-10 w-10 object-cover rounded-full border border-gold/60 group-hover:border-gold transition-all duration-500 shadow-[0_0_15px_rgba(240,210,120,0.3)]" onerror="this.onerror=null; this.src='./LOGO.jpg';">
                     <span class="absolute inset-0 rounded-full border border-gold animate-ping opacity-25"></span>
                 </div>
                 <div class="flex flex-col text-center">
@@ -449,34 +467,29 @@
             
             <div class="inline-flex items-center space-x-3 px-5 py-2 rounded-full border border-gold/40 bg-obsidian/45 backdrop-blur-md shadow-[0_0_25px_rgba(240,210,120,0.2)]">
                 <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
-                <span class="text-[10px] uppercase tracking-[0.4em] text-gold font-medium">Cosmic Exploration Series • Masterpieces $73,143 to $6,930,000 USD</span>
+                <span class="text-[10px] uppercase tracking-[0.4em] text-gold font-medium">Winter Solstice & Cosmic Series • Masterpieces $73,143 to $6,930,000 USD</span>
             </div>
 
-            <!-- GIANT INTERACTIVE 3D EMBLEM (DRAG 180°+) -->
+            <!-- GIANT INTERACTIVE 3D EMBLEM (DRAG 180°+) USING ./LOGO.PNG -->
             <div class="pt-2 pb-1 flex flex-col items-center">
                 <div class="hero-3d-stage">
                     <div id="hero-3d-logo" class="hero-3d-emblem" title="Drag horizontally to rotate 180°">
                         <div class="hero-3d-rim"></div>
 
-                        <!-- Front Face -->
-                        <div class="hero-3d-face hero-3d-front p-6">
-                            <div class="text-[9px] tracking-[0.45em] text-gold/80 uppercase mb-1">✦ ✦</div>
-                            <div class="px-5 py-2 rounded-full border border-gold/60 bg-obsidian/55 shadow-[0_0_25px_rgba(240,210,120,0.28)]">
-                                <span class="font-cinzel text-4xl sm:text-5xl font-semibold tracking-[0.18em] gold-gradient-text">MZ</span>
-                            </div>
-                            <div class="text-[9px] tracking-[0.45em] text-gold/80 uppercase mt-1 mb-2">✦ ✦</div>
-                            <div class="font-cinzel text-xs sm:text-sm tracking-[0.35em] text-cream font-light">MAISON ZORIA</div>
-                            <div class="w-14 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent my-2"></div>
-                            <div class="text-[8px] uppercase tracking-[0.32em] text-gold/80">18K • ASTRUM VAULT</div>
+                        <!-- Front Face: Cloud Starlight MZ Emblem -->
+                        <div class="hero-3d-face hero-3d-front p-5">
+                            <img src="./LOGO.PNG" alt="Maison Zoria Rotating Cloud Emblem" class="mz-cloud-emblem-img" onerror="this.onerror=null; this.src='./LOGO.jpg';">
+                            <div class="font-cinzel text-[11px] sm:text-xs tracking-[0.34em] text-cream font-light mt-1">MAISON ZORIA</div>
+                            <div class="text-[7px] uppercase tracking-[0.34em] text-gold/80 mt-0.5">WINTER SOLSTICE • 18K</div>
                         </div>
 
                         <!-- Back Face (180° Reverse) -->
                         <div class="hero-3d-face hero-3d-back p-6">
                             <div class="text-[8px] uppercase tracking-[0.38em] text-gold/75 mb-2">CELESTIAL REVERSE</div>
                             <div class="w-20 h-20 rounded-full border border-gold/55 flex items-center justify-center shadow-[0_0_25px_rgba(240,210,120,0.22)] mb-2">
-                                <i class="fa-solid fa-compass-drafting text-3xl text-gold"></i>
+                                <i class="fa-solid fa-snowflake text-3xl text-gold"></i>
                             </div>
-                            <div class="font-cinzel text-sm sm:text-base tracking-[0.28em] gold-gradient-text">ASTRUM • 180°</div>
+                            <div class="font-cinzel text-sm sm:text-base tracking-[0.28em] gold-gradient-text">NOËL • 180°</div>
                             <div class="text-[8px] uppercase tracking-[0.28em] text-gray-300 mt-1.5">GENEVA • PARIS • WEB3</div>
                         </div>
                     </div>
@@ -494,11 +507,11 @@
 
             <h1 class="font-cinzel text-4xl sm:text-6xl md:text-7xl font-light text-cream tracking-tight leading-[1.08] diamond-sparkle py-1">
                 Beyond Luxury.<br>
-                <span class="italic font-normal gold-gradient-text">Where Time & Precious Metals Converge.</span>
+                <span class="italic font-normal gold-gradient-text">Where Winter Starlight & Precious Metals Converge.</span>
             </h1>
 
             <p class="max-w-2xl mx-auto text-xs sm:text-base text-gray-300 font-light leading-relaxed tracking-wide">
-                Welcome to Maison Zoria. An exclusive sanctuary of 18K solid gold, rare gemstones, tourbillon horological mechanisms, and confidential multi-chain Web3 treasury settlements.
+                Welcome to Maison Zoria. A winter solstice sanctuary of 18K solid gold, rare gemstones, tourbillon horological mechanisms, and confidential multi-chain Web3 treasury settlements.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
@@ -525,13 +538,13 @@
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             
             <div class="lg:col-span-6 space-y-6">
-                <div class="text-xs uppercase tracking-[0.4em] text-gold font-semibold">Chapter I • Geneva Reserve</div>
+                <div class="text-xs uppercase tracking-[0.4em] text-gold font-semibold">Chapter I • Geneva Winter Reserve</div>
                 <h2 class="font-cinzel text-3xl sm:text-5xl font-light text-cream leading-tight">
                     The European Heritage & High-Jewelry Architecture
                 </h2>
                 <div class="w-20 h-[1px] bg-gradient-to-r from-gold to-transparent my-4"></div>
                 <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-light">
-                    Forged along Lake Geneva and refined across private salons in Place Vendôme and Mayfair, <strong class="text-cream">Maison Zoria</strong> crafts heirloom sculptures that transcend conventional luxury.
+                    Forged along snow-lit Lake Geneva and refined across private winter salons in Place Vendôme and Mayfair, <strong class="text-cream">Maison Zoria</strong> crafts heirloom sculptures that transcend conventional luxury.
                 </p>
                 <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-light">
                     Each creation demands up to 650 hours of meticulous hand craftsmanship, incorporating 18K solid gold, VVS diamonds, imperial jade, and Swiss horological lockworks. Every masterpiece is delivered via insured diplomatic courier and registered on-chain in perpetuity.
@@ -559,7 +572,7 @@
                     <img src="./4300b4ef6e01d1c515c2d0bfccb385db.jpg" alt="Maison Zoria Palatial Flagship Salon" class="w-full h-[540px] object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.onerror=null; this.src='./brand-story.png';">
                     <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
                     <div class="absolute bottom-6 left-6 right-6 p-6 bg-obsidian/70 backdrop-blur-xl rounded-2xl border border-gold/30">
-                        <div class="text-[10px] text-gold uppercase tracking-widest font-semibold">Palatial Flagship & Geneva Reserve</div>
+                        <div class="text-[10px] text-gold uppercase tracking-widest font-semibold">Palatial Flagship & Geneva Winter Reserve</div>
                         <div class="font-serif text-lg text-cream mt-1 italic">"Crafting priceless art into physical and cryptographic immortality."</div>
                     </div>
                 </div>
@@ -579,7 +592,7 @@
                     <h2 class="font-cinzel text-3xl sm:text-5xl font-light text-cream mt-2">Haute Création Masterpieces</h2>
                 </div>
                 <p class="text-xs text-gray-400 max-w-md font-light leading-relaxed">
-                    Exclusive high-jewelry, horological & architectural sculptures valued between $73,143 and $6,930,000 USD. Customizer enabled for personalized gold alloy and monogramming.
+                    Exclusive winter high-jewelry, horological & architectural sculptures valued between $73,143 and $6,930,000 USD. Customizer enabled for personalized gold alloy and monogramming.
                 </p>
             </div>
 
@@ -592,7 +605,7 @@
                     </span>
                     <div>
                         <div class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-gold font-semibold flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                            <span>Geneva Vault Daily Allocation Live</span>
+                            <span>Geneva Winter Vault Daily Allocation Live</span>
                             <span id="daily-allocation-date" class="px-2 py-0.5 rounded bg-gold/15 border border-gold/30 text-[9px] font-mono text-cream"></span>
                         </div>
                         <p class="text-[11px] text-gray-400 font-light mt-0.5">
@@ -646,9 +659,9 @@
                         Every seam is bound using hand-waxed linen thread saddle stitching—a technique completely impervious to industrial machinery. Even if a single stitch loop breaks, the surrounding structural integrity endures for over a century.
                     </p>
                     <ul class="space-y-3 text-xs uppercase tracking-wider text-gray-300">
-                        <li class="flex items-center space-x-3"><i class="fa-solid fa-gem text-gold"></i> <span>Hand-burnished organic beeswax edging</span></li>
-                        <li class="flex items-center space-x-3"><i class="fa-solid fa-gem text-gold"></i> <span>Solid 18K Yellow Gold & Platinum heavy buckles</span></li>
-                        <li class="flex items-center space-x-3"><i class="fa-solid fa-gem text-gold"></i> <span>Rare Porosus Crocodile & French Full-Grain Calfskin</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-snowflake text-gold"></i> <span>Hand-burnished organic beeswax edging</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-snowflake text-gold"></i> <span>Solid 18K Yellow Gold & Platinum heavy buckles</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-snowflake text-gold"></i> <span>Rare Porosus Crocodile & French Full-Grain Calfskin</span></li>
                     </ul>
                 </div>
             </div>
@@ -813,7 +826,7 @@
             
             <div class="space-y-4">
                 <div class="flex items-center space-x-3">
-                    <img src="./LOGO.jpg" alt="Maison Zoria" class="h-8 w-8 rounded-full border border-gold/50" onerror="this.onerror=null; this.src='https://placehold.co/800x800/030304/f0d278?text=MZ';">
+                    <img src="./LOGO.PNG" alt="Maison Zoria" class="h-8 w-8 rounded-full border border-gold/50 object-cover" onerror="this.onerror=null; this.src='./LOGO.jpg';">
                     <span class="font-cinzel text-lg text-cream tracking-widest">MAISON ZORIA</span>
                 </div>
                 <p class="text-gray-400 font-light leading-relaxed text-[11px]">
@@ -1624,7 +1637,7 @@
                 const s = shatterShards[i];
                 s.x += s.vx;
                 s.y += s.vy;
-                s.vy += 0.14; // subtle gravity after outward burst
+                s.vy += 0.14;
                 s.vx *= 0.985;
                 s.rot += s.vRot;
                 s.alpha -= s.decay;
@@ -1740,7 +1753,7 @@
                             <div class="mt-4 pt-3 border-t border-white/10 space-y-1.5">
                                 <div class="flex items-center justify-between text-[10px]">
                                     <span class="${inv.isCritical ? 'text-amber-300' : 'text-gray-300'} font-medium tracking-wide">
-                                        <i class="fa-solid fa-fire-flame-curved text-gold mr-1"></i>${inv.urgencyText}
+                                        <i class="fa-solid fa-snowflake text-gold mr-1"></i>${inv.urgencyText}
                                     </span>
                                 </div>
                                 <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
@@ -2138,7 +2151,7 @@
 
             function tickLogo() {
                 if (!isDraggingLogo) {
-                    logoTargetRotY += 0.22; // gentle celestial rotation
+                    logoTargetRotY += 0.22;
                 }
                 logoRotY += (logoTargetRotY - logoRotY) * 0.12;
                 logoTiltX += (logoTargetTiltX - logoTiltX) * 0.12;
@@ -2196,7 +2209,7 @@
         }
 
         // -------------------------------------------------------------
-        // COSMIC EXPLORATION SERIES: NEBULA + WARP STREAKS + CONSTELLATION TRAIL
+        // COSMIC + WINTER SOLSTICE ATMOSPHERE: NEBULA + SNOWFALL + CONSTELLATION TRAIL
         // -------------------------------------------------------------
         function initCosmicStarfield() {
             const canvas = document.getElementById('cosmic-canvas');
@@ -2266,18 +2279,19 @@
 
             resize();
 
+            // Seamless Midnight Azure, Winter Gold & Subtle Burgundy Nocturne Nebulae
             const nebulae = [
                 { rx: 0.25, ry: 0.22, radius: 440, color: 'rgba(34, 58, 128, 0.22)', speed: 0.00018, phase: 0 },
                 { rx: 0.78, ry: 0.35, radius: 500, color: 'rgba(138, 102, 30, 0.16)', speed: 0.00014, phase: 2.1 },
                 { rx: 0.52, ry: 0.72, radius: 540, color: 'rgba(24, 45, 102, 0.24)', speed: 0.00016, phase: 4.2 },
-                { rx: 0.18, ry: 0.82, radius: 400, color: 'rgba(165, 128, 46, 0.13)', speed: 0.00021, phase: 1.3 }
+                { rx: 0.18, ry: 0.82, radius: 400, color: 'rgba(148, 36, 54, 0.10)', speed: 0.00021, phase: 1.3 }
             ];
 
-            const starCount = Math.min(280, Math.floor((width * height) / 6000));
+            const starCount = Math.min(260, Math.floor((width * height) / 6500));
             const stars = [];
             for (let i = 0; i < starCount; i++) {
                 const depth = Math.random();
-                const isGold = Math.random() < 0.38;
+                const isGold = Math.random() < 0.42;
                 stars.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
@@ -2290,6 +2304,24 @@
                     driftY: -(0.05 + depth * 0.22),
                     isGold,
                     hasFlare: depth > 0.84 && Math.random() < 0.45
+                });
+            }
+
+            // Gentle Holiday Snowflakes & Frost Crystals integrated into the cosmic field
+            const snowCount = Math.min(72, Math.floor(width / 22));
+            const snowflakes = [];
+            for (let i = 0; i < snowCount; i++) {
+                const layer = Math.random();
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: layer * 2.2 + 0.9,
+                    fallSpeed: layer * 0.55 + 0.28,
+                    swayAmp: layer * 14 + 5,
+                    swaySpeed: Math.random() * 0.015 + 0.006,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: layer * 0.38 + 0.16,
+                    isCrystal: layer > 0.78
                 });
             }
 
@@ -2348,14 +2380,14 @@
                 ctx.save();
                 ctx.translate(orbitX, orbitY);
                 ctx.rotate(astrolabeAngle);
-                ctx.strokeStyle = 'rgba(240, 210, 120, 0.06)';
+                ctx.strokeStyle = 'rgba(240, 210, 120, 0.07)';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.arc(0, 0, orbitRadius, 0, Math.PI * 2);
                 ctx.stroke();
 
                 ctx.setLineDash([4, 14]);
-                ctx.strokeStyle = 'rgba(140, 175, 255, 0.055)';
+                ctx.strokeStyle = 'rgba(180, 210, 255, 0.06)';
                 ctx.beginPath();
                 ctx.arc(0, 0, orbitRadius * 0.72, 0, Math.PI * 2);
                 ctx.stroke();
@@ -2378,7 +2410,6 @@
                     const twinkle = 0.65 + 0.35 * Math.sin(tick * s.twinkleSpeed + s.twinkleOffset);
                     const alpha = Math.min(1, s.baseAlpha * twinkle);
 
-                    // Warp streak on fast scrolling
                     if (scrollVelocity > 1.5 && s.depth > 0.35) {
                         const streakLen = Math.min(36, scrollVelocity * (0.5 + s.depth * 1.1));
                         ctx.strokeStyle = s.isGold
@@ -2393,7 +2424,7 @@
 
                     ctx.fillStyle = s.isGold
                         ? `rgba(240, 210, 120, ${alpha})`
-                        : `rgba(220, 232, 255, ${alpha * 0.9})`;
+                        : `rgba(225, 238, 255, ${alpha * 0.92})`;
 
                     ctx.beginPath();
                     ctx.arc(parallaxX, parallaxY, s.radius, 0, Math.PI * 2);
@@ -2419,7 +2450,36 @@
                     }
                 });
 
-                // Constellation lines connecting cursor to nearby stars & between close stars
+                // 4. Subtle Drifting Holiday Snowflakes
+                snowflakes.forEach((fl) => {
+                    fl.y += fl.fallSpeed;
+                    fl.phase += fl.swaySpeed;
+                    if (fl.y > height + 12) {
+                        fl.y = -12;
+                        fl.x = Math.random() * width;
+                    }
+                    const drawX = (fl.x + Math.sin(fl.phase) * fl.swayAmp - normMouseX * 8 + width) % width;
+                    const drawY = fl.y;
+
+                    ctx.fillStyle = `rgba(248, 250, 255, ${fl.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(drawX, drawY, fl.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (fl.isCrystal) {
+                        ctx.strokeStyle = `rgba(251, 240, 185, ${fl.alpha * 0.7})`;
+                        ctx.lineWidth = 0.6;
+                        const arm = fl.r * 2.2;
+                        ctx.beginPath();
+                        ctx.moveTo(drawX - arm, drawY);
+                        ctx.lineTo(drawX + arm, drawY);
+                        ctx.moveTo(drawX, drawY - arm);
+                        ctx.lineTo(drawX, drawY + arm);
+                        ctx.stroke();
+                    }
+                });
+
+                // 5. Constellation lines connecting cursor to nearby stars & between close stars
                 if (mouseX >= 0 && mouseY >= 0 && nearbyStars.length > 0) {
                     nearbyStars.sort((a, b) => a.dist - b.dist);
                     const capped = nearbyStars.slice(0, 7);
@@ -2447,7 +2507,6 @@
                         }
                     }
 
-                    // Subtle golden astrolabe reticle at cursor
                     trailCtx.strokeStyle = 'rgba(240, 210, 120, 0.55)';
                     trailCtx.lineWidth = 1;
                     trailCtx.beginPath();
@@ -2455,7 +2514,7 @@
                     trailCtx.stroke();
                 }
 
-                // 4. Stardust Cursor Trail
+                // 6. Stardust Cursor Trail
                 for (let i = stardustTrail.length - 1; i >= 0; i--) {
                     const p = stardustTrail[i];
                     p.x += p.vx;
@@ -2473,7 +2532,7 @@
                     trailCtx.fill();
                 }
 
-                // 5. Shooting Stars
+                // 7. Shooting Stars
                 if (Math.random() < 0.008) {
                     spawnShootingStar();
                 }
