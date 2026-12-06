@@ -2372,7 +2372,7 @@
                     logoTiltX += (logoTargetTiltX - logoTiltX) * 0.12;
                     modelRoot.rotation.y = logoRotY;
                     modelRoot.rotation.x = logoTiltX;
-                    modelRoot.position.y = Math.sin(clock.getElapsedTime() * 0.65) * 0.008;
+                    modelRoot.position.y = -0.22 + Math.sin(clock.getElapsedTime() * 0.65) * 0.008;
                     if (angleReadout) {
                         const degrees = ((Math.round(THREE.MathUtils.radToDeg(logoRotY)) % 360) + 360) % 360;
                         angleReadout.textContent = `Y: ${degrees}°`;
