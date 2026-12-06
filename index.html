@@ -3,6 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
     <title>Maison Zoria | Haute Création, High Jewelry & Private Vault</title>
     
     <!-- Tailwind CSS -->
@@ -606,7 +614,7 @@
                 <span class="text-[10px] uppercase tracking-[0.4em] text-gold font-medium">Winter Solstice & Cosmic Series • Masterpieces $73,143 to $6,930,000 USD</span>
             </div>
 
-            <!-- GIANT INTERACTIVE 3D EMBLEM (DRAG 180°+) USING ./LOGO.PNG -->
+            <!-- GIANT INTERACTIVE 3D EMBLEM (DRAG 180°+) USING THE REPOSITORY GLB ASSET -->
             <div class="pt-2 pb-1 flex flex-col items-center">
                 <div class="hero-3d-stage">
                     <div id="hero-3d-logo" class="hero-3d-emblem" title="Drag to rotate the 3D Maison Zoria emblem">
@@ -2257,8 +2265,8 @@
             if (!emblem || !canvas) return;
 
             try {
-                const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-                const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+                const THREE = await import('three');
+                const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
 
                 const renderer = new THREE.WebGLRenderer({
                     canvas,
@@ -2291,7 +2299,8 @@
                 scene.add(modelRoot);
 
                 const loader = new GLTFLoader();
-                const gltf = await loader.loadAsync('./f32f8f81-21e5-45b1-bc74-2153e98fdecd%20(1).glb');
+                const glbUrl = new URL('./f32f8f81-21e5-45b1-bc74-2153e98fdecd%20(1).glb', document.baseURI).href;
+                const gltf = await loader.loadAsync(glbUrl);
                 const model = gltf.scene;
                 modelRoot.add(model);
 
@@ -2375,6 +2384,8 @@
             } catch (error) {
                 console.error('Maison Zoria GLB emblem could not be loaded:', error);
                 if (loading) loading.textContent = '3D emblem unavailable';
+                if (loading) loading.title = (error && error.message) ? error.message : 'Unable to load the GLB model';
+                if (loading) loading.title = (error && error.message) ? error.message : 'Unable to load the GLB model';
             }
         }
 
