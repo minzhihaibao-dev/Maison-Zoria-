@@ -2382,6 +2382,121 @@
                 }
                 window.flipLogo180 = flipLogo180;
 
+                // ---- Game-style click feel: press-in squash, tilt toward the press point, spring-back overshoot,
+                //      gold spark burst, shockwave ring, haptic buzz ----
+                const pressGroup = new THREE.Group();
+                scene.add(pressGroup);
+                pressGroup.add(modelRoot); // re-parent: pressGroup carries the press/tilt/squash, modelRoot keeps spin
+                const sp = {
+                    s:  { x: 1, v: 0, t: 1 },  // scale
+                    rx: { x: 0, v: 0, t: 0 },  // tilt X
+                    ry: { x: 0, v: 0, t: 0 }   // tilt Y
+                };
+                const stepSpring = (o) => { o.v += (o.t - o.x) * 0.2; o.v *= 0.74; o.x += o.v; };
+
+                const sparkTex = (() => {
+                    const c = document.createElement('canvas');
+                    c.width = c.height = 64;
+                    const g = c.getContext('2d');
+                    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+                    gr.addColorStop(0, 'rgba(255,246,214,1)');
+                    gr.addColorStop(0.35, 'rgba(255,205,95,0.85)');
+                    gr.addColorStop(1, 'rgba(255,190,70,0)');
+                    g.fillStyle = gr;
+                    g.fillRect(0, 0, 64, 64);
+                    const t = new THREE.CanvasTexture(c);
+                    t.colorSpace = THREE.SRGBColorSpace;
+                    return t;
+                })();
+                const bursts = [];
+                const clickRaycaster = new THREE.Raycaster();
+                const clickPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.25);
+
+                function pointerToWorld(e) {
+                    const r = emblem.getBoundingClientRect();
+                    const ndc = new THREE.Vector2(
+                        ((e.clientX - r.left) / r.width) * 2 - 1,
+                        -(((e.clientY - r.top) / r.height) * 2 - 1)
+                    );
+                    clickRaycaster.setFromCamera(ndc, camera);
+                    const hit = new THREE.Vector3();
+                    return clickRaycaster.ray.intersectPlane(clickPlane, hit) ? hit : new THREE.Vector3(0, 0, 0.25);
+                }
+
+                function spawnBurst(origin) {
+                    const n = 48;
+                    const pos = new Float32Array(n * 3);
+                    const vel = [];
+                    for (let i = 0; i < n; i++) {
+                        pos[i * 3] = origin.x; pos[i * 3 + 1] = origin.y; pos[i * 3 + 2] = origin.z;
+                        const a = Math.random() * Math.PI * 2;
+                        const spd = 0.45 + Math.random() * 1.25;
+                        vel.push(new THREE.Vector3(Math.cos(a) * spd, Math.sin(a) * spd + 0.25, (Math.random() - 0.5) * 0.7));
+                    }
+                    const geo = new THREE.BufferGeometry();
+                    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+                    const mat = new THREE.PointsMaterial({
+                        map: sparkTex, size: 0.09, color: 0xffd37a, transparent: true,
+                        depthWrite: false, blending: THREE.AdditiveBlending
+                    });
+                    const points = new THREE.Points(geo, mat);
+                    points.frustumCulled = false;
+                    scene.add(points);
+
+                    const ringMat = new THREE.MeshBasicMaterial({
+                        color: 0xffcf70, transparent: true, opacity: 0.9, side: THREE.DoubleSide,
+                        depthWrite: false, blending: THREE.AdditiveBlending
+                    });
+                    const ring = new THREE.Mesh(new THREE.RingGeometry(0.15, 0.185, 64), ringMat);
+                    ring.position.copy(origin);
+                    scene.add(ring);
+
+                    bursts.push({ points, geo, mat, vel, ring, ringMat, life: 0 });
+                }
+
+                function updateBursts(dt) {
+                    for (let i = bursts.length - 1; i >= 0; i--) {
+                        const b = bursts[i];
+                        b.life += dt;
+                        const k = b.life / 0.95;
+                        if (k >= 1) {
+                            scene.remove(b.points); scene.remove(b.ring);
+                            b.geo.dispose(); b.mat.dispose(); b.ring.geometry.dispose(); b.ringMat.dispose();
+                            bursts.splice(i, 1);
+                            continue;
+                        }
+                        const arr = b.geo.attributes.position.array;
+                        for (let j = 0; j < b.vel.length; j++) {
+                            const v = b.vel[j];
+                            v.y -= 1.2 * dt;
+                            v.multiplyScalar(1 - 1.4 * dt);
+                            arr[j * 3] += v.x * dt; arr[j * 3 + 1] += v.y * dt; arr[j * 3 + 2] += v.z * dt;
+                        }
+                        b.geo.attributes.position.needsUpdate = true;
+                        b.mat.opacity = Math.pow(1 - k, 1.4);
+                        b.ring.scale.setScalar(1 + k * 6.5);
+                        b.ringMat.opacity = 0.9 * Math.pow(1 - k, 2);
+                    }
+                }
+
+                function pressDown(e) {
+                    const r = emblem.getBoundingClientRect();
+                    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+                    const ny = -(((e.clientY - r.top) / r.height) * 2 - 1);
+                    sp.s.t = 0.9;
+                    sp.rx.t = -ny * 0.24;  // pressed at the top -> top tips away
+                    sp.ry.t = nx * 0.24;   // pressed at the right -> right tips away
+                }
+                function pressRelease() {
+                    sp.s.t = 1; sp.rx.t = 0; sp.ry.t = 0;  // springs back with overshoot
+                }
+                function clickHit(e) {
+                    sp.s.v += 0.07; // extra punch on release
+                    spawnBurst(pointerToWorld(e));
+                    try { if (navigator.vibrate) navigator.vibrate(14); } catch (err) {}
+                    try { playClickSound(); } catch (err) {}
+                }
+
                 // ---- Click glow: gold materials pulse with light, plus a soft halo around the emblem ----
                 const glowMats = [];
                 model.traverse((o) => {
@@ -2426,6 +2541,7 @@
                     logoDragStartY = e.clientY;
                     logoBaseRotY = logoTargetRotY;
                     emblem.setPointerCapture(e.pointerId);
+                    pressDown(e);
                 });
 
                 emblem.addEventListener('pointermove', (e) => {
@@ -2433,6 +2549,7 @@
                     const dx = e.clientX - logoDragStartX;
                     const dy = e.clientY - logoDragStartY;
                     logoTargetRotY = logoBaseRotY + dx * 0.0085;
+                    if (Math.hypot(dx, dy) > 6) { sp.s.t = 0.97; sp.rx.t = 0; sp.ry.t = 0; } // dragging: relax the press
                     logoTargetTiltX = THREE.MathUtils.clamp(-dy * 0.0025, -0.49, 0.49);
                 });
 
@@ -2441,7 +2558,9 @@
                     isDraggingLogo = false;
                     if (e.type === 'pointerup' && Math.hypot(e.clientX - logoDragStartX, e.clientY - logoDragStartY) < 6) {
                         triggerLogoGlow();
+                        clickHit(e);
                     }
+                    pressRelease();
                     logoTargetTiltX = 0;
                     try { emblem.releasePointerCapture(e.pointerId); } catch (err) {}
                 };
@@ -2462,6 +2581,11 @@
                 function animateLogo() {
                     const nowMs = performance.now();
                     updateLogoGlow(Math.min(0.1, (nowMs - lastGlowMs) / 1000));
+                    updateBursts(Math.min(0.1, (nowMs - lastGlowMs) / 1000));
+                    stepSpring(sp.s); stepSpring(sp.rx); stepSpring(sp.ry);
+                    pressGroup.scale.setScalar(sp.s.x);
+                    pressGroup.rotation.x = sp.rx.x;
+                    pressGroup.rotation.y = sp.ry.x;
                     lastGlowMs = nowMs;
                     if (!isDraggingLogo) logoTargetRotY += 0.00055;
                     logoRotY += (logoTargetRotY - logoRotY) * 0.12;
