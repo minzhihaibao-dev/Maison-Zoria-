@@ -77,10 +77,10 @@
             z-index: 0;
             pointer-events: none;
             background:
-                radial-gradient(ellipse 62% 46% at 50% 34%, rgba(30, 48, 62, .34) 0%, transparent 72%),
-                radial-gradient(ellipse 52% 42% at 14% 22%, rgba(20, 54, 47, .16) 0%, transparent 72%),
-                radial-gradient(ellipse 48% 40% at 88% 24%, rgba(93, 24, 35, .13) 0%, transparent 72%),
-                radial-gradient(ellipse 100% 100% at 50% 50%, #0b1019 0%, #03050a 78%, #020308 100%);
+                radial-gradient(ellipse 80% 60% at 18% 22%, rgba(30, 56, 112, 0.38) 0%, transparent 65%),
+                radial-gradient(ellipse 72% 58% at 82% 28%, rgba(138, 32, 48, 0.16) 0%, transparent 66%),
+                radial-gradient(ellipse 75% 60% at 78% 76%, rgba(110, 78, 22, 0.28) 0%, transparent 65%),
+                radial-gradient(ellipse 92% 82% at 50% 50%, rgba(11, 18, 42, 0.74) 0%, #020308 100%);
         }
 
         /* Interactive Constellation, Snow & Starlight Trail Canvas */
@@ -143,62 +143,88 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Giant Interactive 3D Logo */
+        /* Giant Interactive 3D Logo (180°+ Rotation) */
         .hero-3d-stage {
-            position: relative;
-            width: min(82vw, 340px);
-            height: min(82vw, 340px);
-            perspective: 1500px;
-            perspective-origin: 50% 48%;
-            display: grid;
-            place-items: center;
+            perspective: 1400px;
             user-select: none;
-            -webkit-user-select: none;
             touch-action: none;
-            isolation: isolate;
         }
 
         .hero-3d-emblem {
             position: relative;
-            width: min(78vw, 310px);
-            height: min(78vw, 310px);
+            width: 244px;
+            height: 244px;
             margin: 0 auto;
             transform-style: preserve-3d;
-            -webkit-transform-style: preserve-3d;
             cursor: grab;
             will-change: transform;
-            filter: drop-shadow(0 18px 22px rgba(0,0,0,.46))
-                    drop-shadow(0 0 18px rgba(205,166,91,.14));
-            outline: none;
         }
-
-        .hero-3d-emblem:active { cursor: grabbing; }
-
-        #hero-3d-canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-            outline: none;
-            touch-action: none;
-        }
-
-        #hero-3d-loading {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            color: rgba(216, 189, 131, .68);
-            font: 8px/1.4 'Montserrat', sans-serif;
-            letter-spacing: .24em;
-            text-transform: uppercase;
-            white-space: nowrap;
-            pointer-events: none;
-        }
-        #hero-3d-loading.is-hidden { display: none; }
 
         @media (min-width: 640px) {
-            .hero-3d-stage { width: 360px; height: 360px; }
-            .hero-3d-emblem { width: 330px; height: 330px; }
+            .hero-3d-emblem {
+                width: 294px;
+                height: 294px;
+            }
+        }
+
+        .hero-3d-emblem:active {
+            cursor: grabbing;
+        }
+
+        .hero-3d-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid rgba(240, 210, 120, 0.68);
+            box-shadow:
+                0 0 58px rgba(240, 210, 120, 0.25),
+                inset 0 0 38px rgba(240, 210, 120, 0.16);
+        }
+
+        .hero-3d-front {
+            background:
+                radial-gradient(circle at 50% 45%, rgba(255, 248, 224, 0.14) 0%, transparent 62%),
+                radial-gradient(circle at 30% 25%, rgba(251, 240, 185, 0.18) 0%, transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(26, 44, 98, 0.46) 0%, rgba(5, 7, 16, 0.90) 80%);
+            transform: translateZ(16px);
+        }
+
+        .hero-3d-back {
+            background:
+                radial-gradient(circle at 70% 30%, rgba(240, 210, 120, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 30% 70%, rgba(168, 129, 24, 0.24) 0%, rgba(4, 6, 14, 0.92) 80%);
+            transform: rotateY(180deg) translateZ(16px);
+        }
+
+        .hero-3d-rim {
+            position: absolute;
+            inset: 6px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(240, 210, 120, 0.36);
+            transform: translateZ(0px);
+            pointer-events: none;
+        }
+
+        .mz-cloud-emblem-img {
+            width: 148px;
+            height: 148px;
+            object-fit: cover;
+            border-radius: 9999px;
+            mix-blend-mode: screen;
+            filter: contrast(1.16) brightness(1.04) drop-shadow(0 0 18px rgba(240, 210, 120, 0.42));
+        }
+
+        @media (min-width: 640px) {
+            .mz-cloud-emblem-img {
+                width: 174px;
+                height: 174px;
+            }
         }
 
         /* 3D Tilt Cards + Specular Foil Sheen */
@@ -253,6 +279,7 @@
             100% { transform: scale(1) translateY(0); filter: brightness(1); }
         }
 
+        /* Diamond Shimmer Effect */
         .diamond-sparkle {
             position: relative;
             overflow: hidden;
@@ -279,11 +306,12 @@
             20%, 100% { transform: translate(100%, 100%) rotate(30deg); }
         }
 
+        /* Glassmorphism Ultra Luxury */
         .glass-header {
             background: rgba(3, 6, 16, 0.66);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
-            border-bottom: 1px solid rgba(202, 170, 105, .14);
+            border-bottom: 1px solid rgba(240, 210, 120, 0.18);
         }
 
         .glass-card {
@@ -292,16 +320,19 @@
             -webkit-backdrop-filter: blur(18px);
         }
 
+        /* Modal Overlay Backdrop */
         .modal-backdrop {
             background: rgba(2, 3, 10, 0.88);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
         }
 
+        /* Custom Gold Scrollbar */
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: #020308; }
-        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d9bd78, #8f7444); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb { background: #f0d278; border-radius: 2px; }
 
+        /* Digital Wax Seal Stamp */
         .wax-seal {
             background: radial-gradient(circle, #c8961e 0%, #7d1222 72%, #3d060e 100%);
             box-shadow: 0 0 22px rgba(240, 210, 120, 0.55), inset 0 0 10px rgba(0,0,0,0.8);
@@ -311,301 +342,141 @@
         .goog-te-banner-frame, .skiptranslate iframe, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
         .goog-text-highlight { background: none !important; box-shadow: none !important; }
 
-        /* =====================================================================
-           PRIVATE SCREENING THEATRE: GOLDEN DOUBLE DOORS + DARKNESS + CINEMA
-           ===================================================================== */
-        #private-screening-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 90;
-            display: none;
-            overflow: hidden;
-            background: #010103;
+        /* MAISON ZORIA — Haute Joaillerie Christmas Atelier / final emblem treatment */
+        #cosmic-backdrop {
+            background:
+                radial-gradient(ellipse 62% 46% at 50% 34%, rgba(30, 48, 62, .34) 0%, transparent 72%),
+                radial-gradient(ellipse 52% 42% at 14% 22%, rgba(20, 54, 47, .16) 0%, transparent 72%),
+                radial-gradient(ellipse 48% 40% at 88% 24%, rgba(93, 24, 35, .13) 0%, transparent 72%),
+                radial-gradient(ellipse 100% 100% at 50% 50%, #0b1019 0%, #03050a 78%, #020308 100%);
+        }
+        body::before {
+            opacity: .18;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(220, 190, 126, .16) 0 1px, transparent 2px),
+                radial-gradient(circle at 84% 14%, rgba(220, 190, 126, .12) 0 1px, transparent 2px),
+                radial-gradient(circle at 76% 82%, rgba(110, 34, 45, .10), transparent 24%),
+                radial-gradient(circle at 18% 84%, rgba(27, 68, 56, .10), transparent 24%);
+        }
+        .hero-3d-stage {
+            position: relative;
+            width: min(82vw, 340px);
+            height: min(82vw, 340px);
+            perspective: 1500px;
+            perspective-origin: 50% 48%;
+            display: grid;
+            place-items: center;
             user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            isolation: isolate;
         }
-        #private-screening-overlay.is-active {
+        .hero-3d-stage::before,
+        .hero-3d-stage::after { content: none !important; display: none !important; }
+        .hero-3d-emblem {
+            position: relative;
+            width: min(78vw, 310px);
+            height: min(78vw, 310px);
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            cursor: grab;
+            will-change: transform;
+            filter: drop-shadow(0 18px 22px rgba(0,0,0,.46))
+                    drop-shadow(0 0 18px rgba(205,166,91,.14));
+            outline: none;
+        }
+        .hero-3d-emblem:active { cursor: grabbing; }
+        #hero-3d-canvas {
             display: block;
+            width: 100%;
+            height: 100%;
+            outline: none;
+            touch-action: none;
         }
-
-        /* 1. Cinema Stage (Behind the Golden Doors) */
-        .cinema-room {
+        #hero-3d-loading {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(216, 189, 131, .68);
+            font: 8px/1.4 'Montserrat', sans-serif;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        #hero-3d-loading.is-hidden { display: none; }
+        .hero-3d-face {
             position: absolute;
             inset: 0;
-            background:
-                radial-gradient(ellipse 68% 55% at 50% 0%, rgba(255, 224, 155, 0.16) 0%, rgba(180, 130, 50, 0.04) 45%, transparent 72%),
-                radial-gradient(circle at 50% 46%, #0c0e17 0%, #030306 72%, #000000 100%);
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            transition: opacity 0.9s ease;
-        }
-        #private-screening-overlay.stage-cinema .cinema-room {
-            opacity: 1;
-        }
-
-        /* Top Overhead Spotlights */
-        .cinema-spotlights {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 45vh;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform-style: preserve-3d;
             pointer-events: none;
-            z-index: 3;
-            background:
-                conic-gradient(from 162deg at 28% -6%, transparent 0deg, rgba(251, 232, 175, 0.09) 14deg, transparent 32deg),
-                conic-gradient(from 168deg at 50% -8%, transparent 0deg, rgba(255, 236, 182, 0.14) 12deg, transparent 26deg),
-                conic-gradient(from 174deg at 72% -6%, transparent 0deg, rgba(251, 232, 175, 0.09) 14deg, transparent 32deg);
-            filter: blur(8px);
         }
-
-        /* Left & Right Heavy Velvet Theater Curtains */
-        .cinema-curtain-left,
-        .cinema-curtain-right {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: clamp(46px, 11vw, 180px);
-            z-index: 6;
-            pointer-events: none;
-            background:
-                repeating-linear-gradient(
-                    90deg,
-                    #090508 0px,
-                    #1c0910 14px,
-                    #2b0d17 26px,
-                    #12060a 40px,
-                    #070406 54px
-                );
-            box-shadow: inset -24px 0 40px rgba(0, 0, 0, 0.92), 0 0 50px rgba(0, 0, 0, 0.95);
-        }
-        .cinema-curtain-left {
-            left: 0;
-            border-right: 1px solid rgba(240, 210, 120, 0.16);
-        }
-        .cinema-curtain-right {
-            right: 0;
-            border-left: 1px solid rgba(240, 210, 120, 0.16);
-            box-shadow: inset 24px 0 40px rgba(0, 0, 0, 0.92), 0 0 50px rgba(0, 0, 0, 0.95);
-        }
-
-        /* Top Valance Curtain Drape */
-        .cinema-valance {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 44px;
-            z-index: 7;
-            pointer-events: none;
-            background: linear-gradient(180deg, #1a080e 0%, #090407 78%, transparent 100%);
-            border-bottom: 1px solid rgba(240, 210, 120, 0.18);
-        }
-
-        /* Cinema Screen Frame with Black Masking Borders */
-        .cinema-screen-wrapper {
-            position: relative;
-            z-index: 4;
-            width: min(86vw, 1080px);
-            aspect-ratio: 16 / 9;
-            margin-bottom: 6vh;
-            background: #000000;
-            padding: clamp(10px, 1.8vw, 22px);
-            border: 2px solid #141418;
-            box-shadow:
-                0 0 0 1px rgba(240, 210, 120, 0.22),
-                0 25px 90px rgba(0, 0, 0, 0.98),
-                0 0 110px rgba(240, 210, 120, 0.14);
-            border-radius: 4px;
-        }
-
-        .cinema-screen-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            overflow: hidden;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.95);
-        }
-
-        /* Foreground Theater Seat Silhouettes */
-        .cinema-seats-silhouette {
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            right: 0;
-            height: clamp(76px, 13vh, 132px);
-            z-index: 8;
-            pointer-events: none;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            overflow: hidden;
-            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 68%, #000000 100%);
-        }
-        .cinema-seats-silhouette svg {
-            width: 100%;
-            min-width: 960px;
-            height: 100%;
+        .hero-3d-front { transform: translateZ(7px); }
+        .hero-3d-back { transform: rotateY(180deg) translateZ(7px); }
+        .hero-3d-rim { display: none !important; }
+        .mz-cloud-emblem-img {
             display: block;
-        }
-
-        /* 2. Warm Golden Light Seam & Dark Transition Veil */
-        #golden-seam-glow {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 4px;
-            transform: translateX(-50%) scaleX(0);
-            z-index: 25;
-            pointer-events: none;
-            opacity: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(255, 236, 175, 0.2) 0%,
-                rgba(255, 245, 205, 1) 25%,
-                rgba(255, 218, 125, 1) 50%,
-                rgba(255, 245, 205, 1) 75%,
-                rgba(255, 236, 175, 0.2) 100%
-            );
-            box-shadow:
-                0 0 28px 10px rgba(255, 224, 135, 0.95),
-                0 0 90px 35px rgba(240, 192, 85, 0.72),
-                0 0 180px 80px rgba(215, 155, 45, 0.42);
-            transition: opacity 0.45s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        #private-screening-overlay.doors-opening #golden-seam-glow {
-            opacity: 1;
-            transform: translateX(-50%) scaleX(26);
-        }
-        #private-screening-overlay.stage-dark-fade #golden-seam-glow {
-            opacity: 0;
-            transition: opacity 0.65s ease;
-        }
-
-        #cinema-dark-veil {
-            position: absolute;
-            inset: 0;
-            background: #000000;
-            z-index: 15;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.65s ease-in-out;
-        }
-        #private-screening-overlay.stage-dark-fade #cinema-dark-veil {
-            opacity: 1;
-        }
-
-        /* 3. Golden Double Doors + Split MZ Emblem */
-        .golden-doors-stage {
-            position: absolute;
-            inset: 0;
-            z-index: 20;
-            display: flex;
-            cursor: pointer;
-        }
-        #private-screening-overlay.doors-hidden .golden-doors-stage {
+            width: 78%;
+            height: 78%;
+            object-fit: contain;
+            object-position: center;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            mix-blend-mode: normal !important;
+            filter:
+                drop-shadow(0 1px 0 rgba(255,244,207,.42))
+                drop-shadow(0 0 8px rgba(217,181,105,.16));
+            user-select: none;
+            -webkit-user-drag: none;
             pointer-events: none;
         }
+        @media (min-width: 640px) {
+            .hero-3d-stage { width: 360px; height: 360px; }
+            .hero-3d-emblem { width: 330px; height: 330px; }
+            .mz-cloud-emblem-img { width: 79%; height: 79%; }
+        }
+        .hero-3d-stage + .mt-3 {
+            gap: 14px;
+            color: rgba(222, 215, 198, .55);
+            letter-spacing: .22em;
+            font-size: 9px;
+        }
+        #logo-3d-angle { display: none !important; }
+        .hero-3d-stage + .mt-3 > span:nth-child(2) { display: none; }
+        .hero-3d-stage + .mt-3 > span:nth-child(3) {
+            color: rgba(222, 215, 198, .62);
+            font-size: 8px;
+            letter-spacing: .28em;
+        }
+        .hero-3d-stage + .mt-3 button {
+            border-color: rgba(202, 170, 105, .28) !important;
+            color: #d8bd83 !important;
+            background: rgba(8, 12, 18, .45) !important;
+            padding: 5px 13px !important;
+            letter-spacing: .18em;
+            transition: all .35s ease;
+        }
+        .hero-3d-stage + .mt-3 button:hover {
+            border-color: rgba(226, 198, 139, .72) !important;
+            background: rgba(202, 170, 105, .10) !important;
+            color: #f2dfb4 !important;
+        }
+        .glass-header { border-bottom-color: rgba(202, 170, 105, .14); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d9bd78, #8f7444); }
 
-        .golden-door {
-            position: relative;
-            width: 50%;
-            height: 100%;
-            overflow: hidden;
-            transition: transform 1.85s cubic-bezier(0.25, 0.9, 0.25, 1);
-            will-change: transform;
-        }
-
-        .golden-door-left {
-            transform: translateX(0%);
-            background:
-                radial-gradient(circle at 100% 50%, rgba(255, 240, 185, 0.28) 0%, rgba(196, 148, 46, 0.16) 28%, transparent 62%),
-                linear-gradient(135deg, #2b1f08 0%, #6d5014 26%, #b68c2d 52%, #7c5b17 78%, #342407 100%);
-            border-right: 1px solid rgba(255, 243, 198, 0.72);
-            box-shadow: inset -18px 0 40px rgba(0, 0, 0, 0.55), inset 0 0 80px rgba(0, 0, 0, 0.45);
-        }
-
-        .golden-door-right {
-            transform: translateX(0%);
-            background:
-                radial-gradient(circle at 0% 50%, rgba(255, 240, 185, 0.28) 0%, rgba(196, 148, 46, 0.16) 28%, transparent 62%),
-                linear-gradient(225deg, #2b1f08 0%, #6d5014 26%, #b68c2d 52%, #7c5b17 78%, #342407 100%);
-            border-left: 1px solid rgba(255, 243, 198, 0.72);
-            box-shadow: inset 18px 0 40px rgba(0, 0, 0, 0.55), inset 0 0 80px rgba(0, 0, 0, 0.45);
-        }
-
-        /* Ornate Gold Moldings on Each Door */
-        .golden-door::before {
-            content: '';
-            position: absolute;
-            top: 5%;
-            bottom: 5%;
-            width: 82%;
-            border: 1px solid rgba(255, 238, 180, 0.34);
-            box-shadow: inset 0 0 24px rgba(255, 224, 130, 0.15);
-            pointer-events: none;
-        }
-        .golden-door-left::before { right: 4%; }
-        .golden-door-right::before { left: 4%; }
-
-        .golden-door::after {
-            content: '';
-            position: absolute;
-            top: 8%;
-            bottom: 8%;
-            width: 74%;
-            border: 1px solid rgba(62, 42, 8, 0.55);
-            pointer-events: none;
-        }
-        .golden-door-left::after { right: 8%; }
-        .golden-door-right::after { left: 8%; }
-
-        #private-screening-overlay.doors-opening .golden-door-left {
-            transform: translateX(-102%);
-        }
-        #private-screening-overlay.doors-opening .golden-door-right {
-            transform: translateX(102%);
-        }
-
-        /* Half MZ Emblem Mounted on Each Door Edge */
-        .door-emblem-half {
-            position: absolute;
-            top: 50%;
-            width: clamp(230px, 32vw, 340px);
-            height: clamp(230px, 32vw, 340px);
-            transform: translateY(-50%);
-            pointer-events: none;
-            filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(255, 230, 150, 0.42));
-            transition: filter 0.4s ease;
-        }
-        .golden-doors-stage:hover .door-emblem-half {
-            filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 28px rgba(255, 238, 175, 0.75));
-        }
-        /* Left half sits flush at right edge of left door */
-        .golden-door-left .door-emblem-half {
-            right: calc(clamp(230px, 32vw, 340px) * -0.5);
-        }
-        /* Right half sits flush at left edge of right door */
-        .golden-door-right .door-emblem-half {
-            left: calc(clamp(230px, 32vw, 340px) * -0.5);
-        }
-
-        .door-prompt-badge {
-            position: absolute;
-            bottom: 11%;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 26;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
-        }
-        #private-screening-overlay.doors-opening .door-prompt-badge {
-            opacity: 0;
-        }
     </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-obsidian relative">
@@ -622,139 +493,7 @@
     <!-- GLASS SHATTER FRAGMENT OVERLAY -->
     <canvas id="glass-shatter-canvas"></canvas>
 
-    <!-- ===================================================================
-         PRIVATE SCREENING EXPERIENCE: SPLIT MZ DOORS + GOLDEN LIGHT + CINEMA
-         =================================================================== -->
-    <div id="private-screening-overlay" role="dialog" aria-modal="true" aria-label="Maison Zoria Private Screening Cinema">
-        
-        <!-- 1. Private Cinema Hall -->
-        <div class="cinema-room">
-            <!-- Top Overhead Spotlights -->
-            <div class="cinema-spotlights"></div>
-            <div class="cinema-valance"></div>
-
-            <!-- Left & Right Heavy Velvet Curtains -->
-            <div class="cinema-curtain-left"></div>
-            <div class="cinema-curtain-right"></div>
-
-            <!-- Top-Right Exit Button -->
-            <div class="absolute top-6 right-6 sm:top-8 sm:right-8 z-30 flex items-center gap-3">
-                <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-[0.25em] text-gold/60">Press ESC to Exit</span>
-                <button onclick="closePrivateScreening()" aria-label="Close Private Screening" class="group flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-obsidian/80 hover:bg-gold text-cream hover:text-obsidian border border-gold/45 backdrop-blur-md transition-all duration-300 shadow-[0_0_25px_rgba(0,0,0,0.85)]">
-                    <span class="text-[10px] uppercase tracking-[0.25em] font-semibold">Exit Screening</span>
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
-            </div>
-
-            <!-- Cinema Title Header -->
-            <div class="relative z-10 text-center mb-3 sm:mb-4 px-4">
-                <div class="text-[9px] uppercase tracking-[0.45em] text-gold/80">Maison Zoria • Geneva Private Screening Room</div>
-                <h3 class="font-cinzel text-base sm:text-xl text-cream tracking-[0.2em] mt-1">Haute Création & Horological Film</h3>
-            </div>
-
-            <!-- Widescreen Cinema Frame with Black Borders -->
-            <div class="cinema-screen-wrapper">
-                <div class="cinema-screen-inner">
-                    <video id="cinema-video" class="w-full h-full object-cover" playsinline controls preload="metadata" poster="./4300b4ef6e01d1c515c2d0bfccb385db.jpg">
-                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-
-            <!-- Foreground Theater Seat Silhouettes -->
-            <div class="cinema-seats-silhouette" aria-hidden="true">
-                <svg viewBox="0 0 1200 130" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="seatRim" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#26221c" stop-opacity="0.7"/>
-                            <stop offset="18%" stop-color="#070709" stop-opacity="0.98"/>
-                            <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Row of 7 Plush Luxury Cinema Armchairs in Silhouette -->
-                    <g fill="url(#seatRim)">
-                        <path d="M20,130 L20,62 Q20,38 46,38 L134,38 Q160,38 160,62 L160,130 Z M8,85 Q8,74 22,74 L158,74 Q172,74 172,85 L172,130 L8,130 Z"/>
-                        <path d="M190,130 L190,56 Q190,32 216,32 L304,32 Q330,32 330,56 L330,130 Z M178,82 Q178,70 192,70 L328,70 Q342,70 342,82 L342,130 L178,130 Z"/>
-                        <path d="M360,130 L360,52 Q360,28 386,28 L474,28 Q500,28 500,52 L500,130 Z M348,80 Q348,68 362,68 L498,68 Q512,68 512,80 L512,130 L348,130 Z"/>
-                        <path d="M530,130 L530,50 Q530,26 556,26 L644,26 Q670,26 670,50 L670,130 Z M518,78 Q518,66 532,66 L668,66 Q682,66 682,78 L682,130 L518,130 Z"/>
-                        <path d="M700,130 L700,52 Q700,28 726,28 L814,28 Q840,28 840,52 L840,130 Z M688,80 Q688,68 702,68 L838,68 Q852,68 852,80 L852,130 L688,130 Z"/>
-                        <path d="M870,130 L870,56 Q870,32 896,32 L984,32 Q1010,32 1010,56 L1010,130 Z M858,82 Q858,70 872,70 L1008,70 Q1022,70 1022,82 L1022,130 L858,130 Z"/>
-                        <path d="M1040,130 L1040,62 Q1040,38 1066,38 L1154,38 Q1180,38 1180,62 L1180,130 Z M1028,85 Q1028,74 1042,74 L1178,74 Q1192,74 1192,85 L1192,130 L1028,130 Z"/>
-                    </g>
-                </svg>
-            </div>
-        </div>
-
-        <!-- 2. Dark Transition Veil & Warm Golden Seam Light -->
-        <div id="cinema-dark-veil"></div>
-        <div id="golden-seam-glow"></div>
-
-        <!-- 3. Golden Double Doors with Split MZ Emblem -->
-        <div id="golden-doors-stage" class="golden-doors-stage" onclick="openGoldenDoors()" title="Click to part the Golden Doors">
-            
-            <!-- Left Golden Door (Contains Left Half of MZ Emblem) -->
-            <div class="golden-door golden-door-left">
-                <svg class="door-emblem-half" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="mzGoldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fff8d6"/>
-                            <stop offset="35%" stop-color="#f0d278"/>
-                            <stop offset="70%" stop-color="#b88924"/>
-                            <stop offset="100%" stop-color="#fff2bd"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Outer Medallion Ring & Filigree -->
-                    <circle cx="160" cy="160" r="142" fill="#171005" fill-opacity="0.72" stroke="url(#mzGoldMetal)" stroke-width="5"/>
-                    <circle cx="160" cy="160" r="130" fill="none" stroke="url(#mzGoldMetal)" stroke-width="1.5" stroke-dasharray="6 4"/>
-                    <circle cx="160" cy="160" r="116" fill="none" stroke="url(#mzGoldMetal)" stroke-width="2"/>
-                    <!-- Crown Crest at Top -->
-                    <path d="M132,68 L142,50 L152,62 L160,44 L168,62 L178,50 L188,68 Z" fill="url(#mzGoldMetal)"/>
-                    <!-- Monogram MZ -->
-                    <text x="160" y="182" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="86" letter-spacing="4" fill="url(#mzGoldMetal)">MZ</text>
-                    <!-- Bottom Motto Arc -->
-                    <text x="160" y="222" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="10" letter-spacing="5" fill="#fbf0b9">MAISON ZORIA</text>
-                    <!-- Center Seam Highlight -->
-                    <line x1="160" y1="14" x2="160" y2="306" stroke="#fff3c4" stroke-width="1.5" stroke-opacity="0.7"/>
-                </svg>
-            </div>
-
-            <!-- Right Golden Door (Contains Right Half of MZ Emblem) -->
-            <div class="golden-door golden-door-right">
-                <svg class="door-emblem-half" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="mzGoldMetalR" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fff8d6"/>
-                            <stop offset="35%" stop-color="#f0d278"/>
-                            <stop offset="70%" stop-color="#b88924"/>
-                            <stop offset="100%" stop-color="#fff2bd"/>
-                        </linearGradient>
-                    </defs>
-                    <circle cx="160" cy="160" r="142" fill="#171005" fill-opacity="0.72" stroke="url(#mzGoldMetalR)" stroke-width="5"/>
-                    <circle cx="160" cy="160" r="130" fill="none" stroke="url(#mzGoldMetalR)" stroke-width="1.5" stroke-dasharray="6 4"/>
-                    <circle cx="160" cy="160" r="116" fill="none" stroke="url(#mzGoldMetalR)" stroke-width="2"/>
-                    <path d="M132,68 L142,50 L152,62 L160,44 L168,62 L178,50 L188,68 Z" fill="url(#mzGoldMetalR)"/>
-                    <text x="160" y="182" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="86" letter-spacing="4" fill="url(#mzGoldMetalR)">MZ</text>
-                    <text x="160" y="222" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="10" letter-spacing="5" fill="#fbf0b9">MAISON ZORIA</text>
-                    <line x1="160" y1="14" x2="160" y2="306" stroke="#fff3c4" stroke-width="1.5" stroke-opacity="0.7"/>
-                </svg>
-            </div>
-
-            <!-- Interactive Prompt Badge -->
-            <div class="door-prompt-badge text-center">
-                <div class="px-6 py-2.5 rounded-full bg-obsidian/80 border border-gold/60 backdrop-blur-md shadow-[0_0_30px_rgba(240,210,120,0.35)] flex items-center gap-3">
-                    <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
-                    <span class="font-cinzel text-xs sm:text-sm uppercase tracking-[0.3em] text-gold-light">Click MZ Emblem to Enter Private Screening</span>
-                </div>
-            </div>
-
-            <!-- Quick Close Button on Door Screen -->
-            <button type="button" onclick="event.stopPropagation(); closePrivateScreening();" aria-label="Close Door Overlay" class="absolute top-6 right-6 sm:top-8 sm:right-8 z-30 w-10 h-10 rounded-full bg-obsidian/75 hover:bg-gold text-gold hover:text-obsidian border border-gold/50 flex items-center justify-center transition-all">
-                <i class="fa-solid fa-xmark text-base"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- CELESTIAL SCROLL ASTROLABE -->
+    <!-- CELESTIAL SCROLL ASTROLABE (RIGHT TRACK + BOTTOM COSMIC TIER HUD) -->
     <aside aria-label="Celestial Scroll Astrolabe" class="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 pointer-events-none select-none">
         <span class="text-[8px] font-mono tracking-widest text-gold/80 uppercase">ORB</span>
         <div class="relative w-[2px] h-44 rounded-full bg-gold/15 overflow-visible">
@@ -801,13 +540,7 @@
             </a>
 
             <!-- Right Controls & Vault Trigger -->
-            <div class="flex items-center space-x-2.5 sm:space-x-3.5">
-
-                <!-- Private Screening Golden Doors Trigger -->
-                <button onclick="launchPrivateScreening()" class="flex items-center space-x-2 text-[10px] uppercase tracking-[0.2em] text-obsidian bg-gold hover:bg-gold-light font-bold px-3.5 py-1.5 rounded-full transition-all shadow-[0_0_18px_rgba(240,210,120,0.45)] shrink-0" title="Enter Maison Zoria Private Screening">
-                    <i class="fa-solid fa-film"></i>
-                    <span class="hidden sm:inline">Private Screening</span>
-                </button>
+            <div class="flex items-center space-x-3 sm:space-x-4">
 
                 <!-- Audio Ambience Toggle -->
                 <button onclick="toggleAudioAmbience()" id="audio-toggle-btn" class="hidden md:flex items-center space-x-1.5 text-[10px] uppercase tracking-widest text-gold border border-gold/30 px-3 py-1.5 rounded-full hover:border-gold transition-all shrink-0 bg-obsidian/40 backdrop-blur-md" title="Toggle Tactile Audio Feedback">
@@ -842,6 +575,10 @@
                         <option value="de" class="bg-obsidian text-cream">Deutsch</option>
                         <option value="it" class="bg-obsidian text-cream">Italiano</option>
                         <option value="pt" class="bg-obsidian text-cream">Português</option>
+                        <option value="ms" class="bg-obsidian text-cream">Bahasa Melayu</option>
+                        <option value="id" class="bg-obsidian text-cream">Bahasa Indonesia</option>
+                        <option value="th" class="bg-obsidian text-cream">ไทย</option>
+                        <option value="vi" class="bg-obsidian text-cream">Tiếng Việt</option>
                     </select>
                 </div>
 
@@ -860,7 +597,6 @@
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden xl:hidden bg-obsidian/90 backdrop-blur-xl border-b border-gold/20 px-6 py-6 space-y-4 text-center text-xs uppercase tracking-widest">
-            <button onclick="toggleMobileMenu(); launchPrivateScreening();" class="w-full text-obsidian bg-gold font-bold py-2.5 rounded-full">Enter Private Screening Doors</button>
             <a href="#collection" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold py-2">High Creations</a>
             <a href="#heritage" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold py-2">Heritage Story</a>
             <a href="#savoir-faire" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold py-2">Savoir-Faire</a>
@@ -869,7 +605,7 @@
         </div>
     </header>
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION WITH GIANT 180° INTERACTIVE 3D LOGO -->
     <section class="relative min-h-screen flex items-center justify-center pt-28 pb-20 overflow-hidden z-10">
         <div class="relative z-10 max-w-6xl mx-auto px-6 text-center space-y-7">
             
@@ -878,7 +614,7 @@
                 <span class="text-[10px] uppercase tracking-[0.4em] text-gold font-medium">Winter Solstice & Cosmic Series • Masterpieces $73,143 to $6,930,000 USD</span>
             </div>
 
-            <!-- GIANT INTERACTIVE 3D EMBLEM -->
+            <!-- GIANT INTERACTIVE 3D EMBLEM (DRAG 180°+) USING THE REPOSITORY GLB ASSET -->
             <div class="pt-2 pb-1 flex flex-col items-center">
                 <div class="hero-3d-stage">
                     <div id="hero-3d-logo" class="hero-3d-emblem" title="Drag to rotate the 3D Maison Zoria emblem">
@@ -906,17 +642,13 @@
                 Welcome to Maison Zoria. A winter solstice sanctuary of 18K solid gold, rare gemstones, tourbillon horological mechanisms, and confidential multi-chain Web3 treasury settlements.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-5 pt-4">
-                <button onclick="launchPrivateScreening()" class="w-full sm:w-auto px-9 py-4 bg-gold text-obsidian font-bold text-xs uppercase tracking-[0.28em] rounded-full hover:bg-gold-light transition-all duration-300 shadow-[0_0_35px_rgba(240,210,120,0.55)] flex items-center justify-center gap-2.5">
-                    <i class="fa-solid fa-door-open"></i>
-                    <span>Enter Private Screening</span>
-                </button>
-                <a href="#collection" class="w-full sm:w-auto px-9 py-4 border border-gold/55 hover:border-gold text-cream font-medium text-xs uppercase tracking-[0.25em] rounded-full transition-all duration-300 bg-obsidian/40 backdrop-blur-md">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
+                <a href="#collection" class="w-full sm:w-auto px-10 py-4 bg-gold text-obsidian font-bold text-xs uppercase tracking-[0.3em] rounded-full hover:bg-gold-light transition-all duration-300 shadow-[0_0_35px_rgba(240,210,120,0.5)]">
                     Explore Masterpieces
                 </a>
-                <button onclick="openCertificateModal()" class="w-full sm:w-auto px-8 py-4 border border-gold/40 hover:border-gold text-cream font-medium text-xs uppercase tracking-[0.25em] rounded-full transition-all duration-300 bg-obsidian/35 backdrop-blur-md flex items-center justify-center space-x-2">
+                <button onclick="openCertificateModal()" class="w-full sm:w-auto px-8 py-4 border border-gold/50 hover:border-gold text-cream font-medium text-xs uppercase tracking-[0.25em] rounded-full transition-all duration-300 bg-obsidian/35 backdrop-blur-md flex items-center justify-center space-x-2">
                     <i class="fa-solid fa-certificate text-gold"></i>
-                    <span>Verify On-Chain</span>
+                    <span>Verify On-Chain Provenance</span>
                 </button>
             </div>
         </div>
@@ -929,9 +661,10 @@
 
     <div class="cosmic-divider relative z-10"></div>
 
-    <!-- CHAPTER I: ATELIER HERITAGE -->
+    <!-- CHAPTER I: ATELIER HERITAGE & PALATIAL FLAGSHIP -->
     <section id="heritage" class="py-32 cosmic-section">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
             <div class="lg:col-span-6 space-y-6">
                 <div class="text-xs uppercase tracking-[0.4em] text-gold font-semibold">Chapter I • Geneva Winter Reserve</div>
                 <h2 class="font-cinzel text-3xl sm:text-5xl font-light text-cream leading-tight">
@@ -980,6 +713,7 @@
     <!-- SIGNATURE COLLECTION -->
     <section id="collection" class="py-32 cosmic-section">
         <div class="max-w-7xl mx-auto px-6">
+            
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 space-y-6 md:space-y-0">
                 <div>
                     <div class="text-xs uppercase tracking-[0.4em] text-gold font-semibold">The Private Portfolio</div>
@@ -1024,15 +758,18 @@
             <p id="fx-note" class="text-[11px] text-gray-400 font-light mb-12">Prices in your local currency are indicative, based on current exchange rates. The USD price is the reference price.</p>
 
             <!-- Product Grid -->
-            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"></div>
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Products dynamically rendered by JavaScript -->
+            </div>
         </div>
     </section>
 
     <div class="cosmic-divider relative z-10"></div>
 
-    <!-- CHAPTER II: SAVOIR-FAIRE -->
+    <!-- CHAPTER II: SAVOIR-FAIRE & ATELIER MASTERY -->
     <section id="savoir-faire" class="py-32 cosmic-section">
         <div class="max-w-7xl mx-auto px-6">
+            
             <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
                 <div class="text-xs uppercase tracking-[0.4em] text-gold font-semibold">Chapter II • Craftsmanship</div>
                 <h2 class="font-cinzel text-3xl sm:text-5xl font-light text-cream">Savoir-Faire & Micro-Horology</h2>
@@ -1077,7 +814,7 @@
 
     <div class="cosmic-divider relative z-10"></div>
 
-    <!-- ON-CHAIN PROVENANCE -->
+    <!-- ON-CHAIN PROVENANCE & CERTIFICATE VERIFIER SECTION -->
     <section id="provenance" class="py-28 cosmic-section">
         <div class="max-w-5xl mx-auto px-6 text-center space-y-8">
             <div class="text-xs uppercase tracking-[0.4em] text-gold font-semibold">Cryptographic Guarantee</div>
@@ -1097,7 +834,7 @@
 
     <div class="cosmic-divider relative z-10"></div>
 
-    <!-- PRIVATE SALON / CONCIERGE -->
+    <!-- PRIVATE SALON / CONCIERGE & WEB3 TREASURY SETTLEMENT -->
     <section id="salon" class="py-32 cosmic-section">
         <div class="max-w-5xl mx-auto px-6">
             <div class="glass-card p-8 sm:p-14 rounded-3xl tilt-card-3d">
@@ -1111,6 +848,7 @@
                     </p>
                 </div>
 
+                <!-- Tabs: Form or Crypto Settlement -->
                 <div class="flex justify-center border-b border-white/10 mb-8">
                     <button onclick="switchSalonTab('inquiry')" id="tab-inquiry" class="pb-4 px-6 text-xs uppercase tracking-widest text-gold border-b-2 border-gold font-semibold transition-all">
                         Private Concierge Inquiry
@@ -1120,6 +858,7 @@
                     </button>
                 </div>
 
+                <!-- Tab 1: FormSubmit Inquiry -->
                 <form id="salon-form" action="https://formsubmit.co/ajax/43199a8a726f90d70d589fa611503bf3" method="POST" class="space-y-6">
                     <input type="hidden" name="_subject" value="Maison Zoria — VIP Salon Bespoke Acquisition Request">
                     <input type="hidden" name="_template" value="table">
@@ -1138,7 +877,9 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Masterpiece of Interest *</label>
-                            <select id="creation-select" name="creation" class="w-full bg-obsidian/60 border border-white/15 rounded-xl px-4 py-3.5 text-xs text-cream focus:border-gold outline-none"></select>
+                            <select id="creation-select" name="creation" class="w-full bg-obsidian/60 border border-white/15 rounded-xl px-4 py-3.5 text-xs text-cream focus:border-gold outline-none">
+                                <!-- Dynamically populated by JS -->
+                            </select>
                         </div>
                         <div>
                             <label class="block text-[10px] uppercase tracking-widest text-gray-400 mb-2">Preferred Settlement Network *</label>
@@ -1162,6 +903,7 @@
                     </button>
                 </form>
 
+                <!-- Tab 2: Crypto Wallet Treasury Panel -->
                 <div id="salon-crypto" class="hidden space-y-6">
                     <p class="text-xs text-gray-300 font-light text-center">
                         Select your blockchain network to generate the verified Maison Zoria treasury address and settlement QR code.
@@ -1201,13 +943,15 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- FOOTER (SEAMLESS COSMIC GLASS) -->
     <footer class="bg-gradient-to-b from-transparent via-obsidian/55 to-obsidian/85 backdrop-blur-md border-t border-gold/20 pt-20 pb-20 text-gray-400 text-xs z-10 relative">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            
             <div class="space-y-4">
                 <div class="flex items-center space-x-3">
                     <img src="./LOGO.PNG" alt="Maison Zoria" class="h-8 w-8 rounded-full border border-gold/50 object-cover" onerror="this.onerror=null; this.src='./LOGO.jpg';">
@@ -1245,6 +989,7 @@
                     <span class="uppercase tracking-widest text-[9px]">256-Bit SSL Encrypted Vault</span>
                 </div>
             </div>
+
         </div>
 
         <div class="max-w-7xl mx-auto px-6 border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between text-[10px] font-light text-gray-500 space-y-4 sm:space-y-0">
@@ -1257,19 +1002,24 @@
         </div>
     </footer>
 
+
     <!-- MODAL 1: PRODUCT BESPOKE CUSTOMIZER MODAL -->
     <div id="product-detail-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
         <div class="relative bg-obsidian-card/95 backdrop-blur-2xl border border-gold/40 w-full max-w-4xl rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(240,210,120,0.2)] my-8">
             <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-obsidian/80 text-cream rounded-full border border-white/10 hover:border-gold flex items-center justify-center">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <div id="modal-product-content" class="grid grid-cols-1 md:grid-cols-2"></div>
+            <div id="modal-product-content" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Dynamically Populated by JS -->
+            </div>
         </div>
     </div>
+
 
     <!-- MODAL 2: PRIVATE VAULT (CART) MODAL -->
     <div id="vault-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-end">
         <div class="bg-obsidian-card/95 backdrop-blur-2xl border-l border-gold/40 w-full max-w-lg h-full p-8 flex flex-col justify-between overflow-y-auto">
+            
             <div>
                 <div class="flex items-center justify-between pb-6 border-b border-white/10">
                     <div class="flex items-center space-x-3">
@@ -1280,9 +1030,14 @@
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
-                <div id="vault-items-container" class="py-6 space-y-6"></div>
+
+                <!-- Vault Items List -->
+                <div id="vault-items-container" class="py-6 space-y-6">
+                    <!-- Dynamic rendering -->
+                </div>
             </div>
 
+            <!-- Vault Footer Summary -->
             <div class="border-t border-white/10 pt-6 space-y-4">
                 <div class="flex items-center justify-between text-sm">
                     <span class="text-gray-400 uppercase tracking-widest text-xs">Total Creation Value</span>
@@ -1295,8 +1050,10 @@
                     Direct Web3 Crypto Settlement & Insured Diplomatic Courier Included
                 </p>
             </div>
+
         </div>
     </div>
+
 
     <!-- MODAL 3: ON-CHAIN CERTIFICATE GENERATOR MODAL -->
     <div id="certificate-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
@@ -1317,6 +1074,7 @@
                     <div>Master Artisan: <span class="text-cream">Atelier Master Geneva</span></div>
                 </div>
 
+                <!-- Digital Wax Seal Stamp -->
                 <div class="mt-8 flex items-center justify-center">
                     <div class="w-20 h-20 rounded-full wax-seal flex flex-col items-center justify-center text-gold shadow-2xl">
                         <i class="fa-solid fa-crown text-base"></i>
@@ -1335,146 +1093,9 @@
         </div>
     </div>
 
+
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
-        // -------------------------------------------------------------
-        // PRIVATE SCREENING: SPLIT MZ DOORS + GOLDEN LIGHT + CINEMA
-        // -------------------------------------------------------------
-        let screeningSequenceTimers = [];
-        let isDoorOpening = false;
-
-        function clearScreeningTimers() {
-            screeningSequenceTimers.forEach(t => clearTimeout(t));
-            screeningSequenceTimers = [];
-        }
-
-        function playGoldenDoorSound() {
-            if (!audioEnabled) return;
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc1 = ctx.createOscillator();
-                const osc2 = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc1.type = 'sine';
-                osc2.type = 'triangle';
-                osc1.frequency.setValueAtTime(110, ctx.currentTime);
-                osc1.frequency.exponentialRampToValueAtTime(165, ctx.currentTime + 1.4);
-                osc2.frequency.setValueAtTime(440, ctx.currentTime);
-                osc2.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 1.4);
-                gain.gain.setValueAtTime(0.001, ctx.currentTime);
-                gain.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 0.35);
-                gain.gain.exponentialRampToValueAtTime(0.0005, ctx.currentTime + 1.6);
-                osc1.connect(gain);
-                osc2.connect(gain);
-                gain.connect(ctx.destination);
-                osc1.start();
-                osc2.start();
-                osc1.stop(ctx.currentTime + 1.65);
-                osc2.stop(ctx.currentTime + 1.65);
-            } catch (e) {}
-        }
-
-        function launchPrivateScreening() {
-            playClickSound();
-            clearScreeningTimers();
-            isDoorOpening = false;
-
-            const overlay = document.getElementById('private-screening-overlay');
-            const video = document.getElementById('cinema-video');
-            if (!overlay) return;
-
-            // Reset states to closed golden doors
-            overlay.classList.remove('doors-opening', 'doors-hidden', 'stage-dark-fade', 'stage-cinema');
-            overlay.classList.add('is-active');
-            document.body.style.overflow = 'hidden';
-
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-            }
-        }
-
-        function openGoldenDoors() {
-            if (isDoorOpening) return;
-            isDoorOpening = true;
-            playGoldenDoorSound();
-
-            const overlay = document.getElementById('private-screening-overlay');
-            const video = document.getElementById('cinema-video');
-            if (!overlay) return;
-
-            // Step 1: Warm golden light bursts from center seam & doors glide open
-            overlay.classList.add('doors-opening');
-
-            // Step 2: Transition into full darkness as doors clear the frame
-            screeningSequenceTimers.push(setTimeout(() => {
-                overlay.classList.add('stage-dark-fade');
-                overlay.classList.add('doors-hidden');
-            }, 1350));
-
-            // Step 3: Lift the darkness veil into the spotlighted cinema hall & start film
-            screeningSequenceTimers.push(setTimeout(() => {
-                overlay.classList.remove('stage-dark-fade');
-                overlay.classList.add('stage-cinema');
-
-                if (video) {
-                    video.currentTime = 0;
-                    const playPromise = video.play();
-                    if (playPromise !== undefined) {
-                        playPromise.catch(() => {
-                            // Fallback if browser blocks unmuted autoplay
-                            video.muted = true;
-                            video.play().catch(() => {});
-                        });
-                    }
-                }
-            }, 2200));
-        }
-
-        function closePrivateScreening() {
-            playClickSound();
-            clearScreeningTimers();
-            isDoorOpening = false;
-
-            const overlay = document.getElementById('private-screening-overlay');
-            const video = document.getElementById('cinema-video');
-            if (!overlay) return;
-
-            // Fade to black first before returning to homepage
-            overlay.classList.add('stage-dark-fade');
-
-            if (video) {
-                video.pause();
-            }
-
-            screeningSequenceTimers.push(setTimeout(() => {
-                overlay.classList.remove('is-active', 'doors-opening', 'doors-hidden', 'stage-dark-fade', 'stage-cinema');
-                document.body.style.overflow = '';
-                if (video) {
-                    video.currentTime = 0;
-                }
-            }, 520));
-        }
-
-        // Keyboard Esc & Video Ended listeners
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                const overlay = document.getElementById('private-screening-overlay');
-                if (overlay && overlay.classList.contains('is-active')) {
-                    closePrivateScreening();
-                }
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const video = document.getElementById('cinema-video');
-            if (video) {
-                video.addEventListener('ended', () => {
-                    closePrivateScreening();
-                });
-            }
-        });
-
         // -------------------------------------------------------------
         // HIGH JEWELRY & HAUTE CRÉATION PRODUCTS DATA ENGINE
         // -------------------------------------------------------------
@@ -1544,6 +1165,193 @@
                 description: 'Deep midnight blue exotic leather with hand-polished platinum hardware, micro-tourbillon clasp, and midnight blue silk velvet lining.',
                 craftingTime: '320 Hours',
                 origin: 'Paris Atelier'
+            },
+            {
+                id: 'cloud-bloom',
+                title: 'Cloud Bloom',
+                basePriceUSD: 280000,
+                image: './Cloud Bloom.jpg',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Cloud+Bloom+280K',
+                tag: 'Ethereal High Jewelry Bag',
+                description: 'Alabaster white calfskin featuring hand-carved organic floral motifs inlaid with certified Grade-A Imperial Green Jade and palladium frame.',
+                craftingTime: '380 Hours',
+                origin: 'Florence Studio'
+            },
+            {
+                id: 'carousel-dreams',
+                title: 'Carousel Dreams',
+                basePriceUSD: 380000,
+                image: './Carousel Dreams.jpg',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Carousel+Dreams+380K',
+                tag: 'Horological Exclusive',
+                description: 'An architectural marvel. Features an operative Swiss flying tourbillon watch mechanism built into the 18K solid gold front lock.',
+                craftingTime: '440 Hours',
+                origin: 'Geneva Master Atelier'
+            },
+            {
+                id: 'aurora-castle',
+                title: 'Aurora Castle',
+                basePriceUSD: 295000,
+                image: './Aurora Castle.jpg',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Aurora+Castle+295K',
+                tag: 'Private Vault Reserve',
+                description: 'Rendered in sapphire-dyed Porosus crocodile leather, set with 12 natural Colombian emeralds and 18K white gold frame.',
+                craftingTime: '360 Hours',
+                origin: 'Geneva Master Atelier'
+            },
+            {
+                id: 'lunar-cove',
+                title: 'Lunar Cove',
+                basePriceUSD: 175000,
+                image: './Lunar Cove Cat Bag.jpg',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Lunar+Cove+175K',
+                tag: 'Sculptural Masterpiece',
+                description: 'An iconic panther sculptural silhouette rendered in ultra-smooth midnight black calf leather with solid 18K gold feline accents.',
+                craftingTime: '260 Hours',
+                origin: 'Paris Atelier'
+            },
+            {
+                id: 'lunar-nova',
+                title: 'Lunar Nova',
+                basePriceUSD: 120000,
+                image: './Lunar Nova.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Lunar+Nova+120K',
+                tag: 'High Jewelry Trunk',
+                description: 'Sculptural luxury trunk crafted from black crocodile leather, featuring black diamond dust coating and solid gold corner hardware.',
+                craftingTime: '280 Hours',
+                origin: 'Paris Atelier'
+            },
+            {
+                id: 'caramel-daydream',
+                title: 'Caramel Daydream',
+                basePriceUSD: 234314,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/Caramel%20Daydream.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Caramel+Daydream',
+                tag: 'Haute Création · New Release',
+                description: 'Warm caramel shearling couture architecture crowned with a luminous mother-of-pearl cloud emblem and solid 18K gold seashell clasp.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Private Collection'
+            },
+            {
+                id: 'dialogue-under-the-moonlight',
+                title: 'Dialogue under the Moonlight',
+                basePriceUSD: 723914,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/Dialogue%20under%20the%20Moonlight.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Dialogue+under+the+Moonlight',
+                tag: 'Nocturne Vault · Unique Edition',
+                description: 'A poetic nocturnal sculpture combining moonlit silver filigree, celestial gemstone inlays, and Maison Zoria heirloom goldwork.',
+                craftingTime: 'Private Atelier Commission',
+                origin: 'Geneva Master Atelier'
+            },
+            {
+                id: 'eternal-star-romance',
+                title: 'Eternal Star Romance',
+                basePriceUSD: 1769072,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/Eternal%20Star%20Romance.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Eternal+Star+Romance',
+                tag: 'One-of-a-Kind Haute Création',
+                description: 'A signature Maison Zoria creation presented as an individual collectible design.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Atelier'
+            },
+            {
+                id: 'the-luminary-vow',
+                title: 'The Luminary Vow',
+                basePriceUSD: 692341,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/The%20Luminary%20Vow.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=The+Luminary+Vow',
+                tag: 'Haute Création',
+                description: 'A sculptural Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Atelier'
+            },
+            {
+                id: 'pink-aurora',
+                title: 'Pink Aurora',
+                basePriceUSD: 423931,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/Pink%20Aurora.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Pink+Aurora',
+                tag: 'Haute Création',
+                description: 'A sculptural Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Atelier'
+            },
+            {
+                id: 'night-of-abundance',
+                title: 'Night of Abundance',
+                basePriceUSD: 596316,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/Night%20of%20Abundance.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Night+of+Abundance',
+                tag: 'Haute Création',
+                description: 'A sculptural Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Atelier'
+            },
+            {
+                id: 'parthenons-cloud',
+                title: "Parthenon's Cloud",
+                basePriceUSD: 576341,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/Parthenon%27s%20Cloud.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Parthenons+Cloud',
+                tag: 'Haute Création',
+                description: 'A sculptural Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Atelier'
+            },
+            {
+                id: 'the-sea-of-dali',
+                title: 'The Sea of Dalí',
+                basePriceUSD: 243941,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/The%20Sea%20of%20Dali.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=The+Sea+of+Dali',
+                tag: 'Surrealist Haute Création',
+                description: 'A surrealist-inspired Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Atelier'
+            },
+            {
+                id: 'midnight-shutter',
+                title: 'Midnight Shutter',
+                basePriceUSD: 347341,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/Midnight%20Shutter.jpg',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Midnight+Shutter',
+                tag: 'Haute Création',
+                description: 'A sculptural Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Atelier'
+            },
+            {
+                id: 'the-cathedral-dream',
+                title: 'THE CATHEDRAL DREAM',
+                basePriceUSD: 893145,
+                image: './THE CATHEDRAL DREAM.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=THE+CATHEDRAL+DREAM',
+                tag: 'Haute Création',
+                description: 'A sculptural Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Private Collection'
+            },
+            {
+                id: 'the-last-scoop',
+                title: 'The Last Scoop',
+                basePriceUSD: 379583,
+                image: './The Last Scoop.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=The+Last+Scoop',
+                tag: 'Haute Création',
+                description: 'A sculptural Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Private Collection'
+            },
+            {
+                id: 'celeste',
+                title: 'Celeste',
+                basePriceUSD: 234931,
+                image: 'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/Celeste.png',
+                altImage: 'https://placehold.co/800x800/030304/f0d278?text=Celeste',
+                tag: 'Haute Création · New Release',
+                description: 'A sculptural Maison Zoria design from the private portfolio.',
+                craftingTime: 'Bespoke Commission',
+                origin: 'Maison Zoria Private Collection'
             }
         ];
 
@@ -1589,8 +1397,18 @@
             }
 
             const roll = seed % 10;
-            let remaining = roll <= 4 ? 1 : (roll <= 7 ? 2 : 0);
-            let totalDaily = roll <= 4 ? 2 : (roll <= 7 ? 3 : 2);
+            let remaining = 1;
+            let totalDaily = 2;
+            if (roll <= 4) {
+                remaining = 1;
+                totalDaily = 2;
+            } else if (roll <= 7) {
+                remaining = 2;
+                totalDaily = 3;
+            } else {
+                remaining = 0;
+                totalDaily = 2;
+            }
 
             if (remaining === 0) {
                 return {
@@ -1629,11 +1447,15 @@
             }
             currentDayKey = dayKey;
 
-            if (dateBadge) dateBadge.textContent = dayKey;
+            if (dateBadge) {
+                dateBadge.textContent = dayKey;
+            }
+
             if (totalEl) {
                 const totalRemaining = products.reduce((sum, p, idx) => sum + getDailyInventoryStatus(p, idx).remaining, 0);
                 totalEl.textContent = `${totalRemaining} Pieces Globally`;
             }
+
             if (timerEl) {
                 const midnight = new Date(now);
                 midnight.setHours(24, 0, 0, 0);
@@ -1646,19 +1468,141 @@
         }
 
         // -------------------------------------------------------------
-        // GLOBAL STATE & CURRENCY CONVERSION
+        // GLOBAL STATE & CURRENCY CONVERSION RATES
         // -------------------------------------------------------------
         let currentCurrency = 'USD';
         let vault = [];
         let audioEnabled = false;
         let selectedCustomizerProduct = null;
-        let currentLocale = 'en-US';
 
         const conversionRates = {
-            USD: 1, EUR: 0.92, GBP: 0.78, CAD: 1.37, AUD: 1.52, CHF: 0.88,
-            CNY: 7.22, HKD: 7.8, TWD: 32.5, JPY: 150, KRW: 1380, SGD: 1.35
+            USD: 1, EUR: 0.92, GBP: 0.78, CAD: 1.37, AUD: 1.52, NZD: 1.66, CHF: 0.88,
+            CNY: 7.22, HKD: 7.8, TWD: 32.5, JPY: 150, KRW: 1380, SGD: 1.35, MYR: 4.7,
+            THB: 35.5, IDR: 16200, PHP: 57, VND: 25400, INR: 83.5, AED: 3.67, SAR: 3.75,
+            ILS: 3.7, TRY: 33, BRL: 5.0, MXN: 18.2, ZAR: 18.5, SEK: 10.5, NOK: 10.7,
+            DKK: 6.9, PLN: 4.0, CZK: 23, HUF: 360
         };
         const cryptoRates = { BTC: 0.000015, ETH: 0.00038, SOL: 0.0068 };
+        let currentLocale = 'en-US';
+
+        const COUNTRY_PROFILE = {
+            US: ['USD', 'en-US'], CA: ['CAD', 'en-CA'], GB: ['GBP', 'en-GB'], AU: ['AUD', 'en-AU'],
+            NZ: ['NZD', 'en-NZ'], IE: ['EUR', 'en-IE'], IN: ['INR', 'en-IN'], ZA: ['ZAR', 'en-ZA'],
+            SG: ['SGD', 'en-SG'], PH: ['PHP', 'en-PH'], AE: ['AED', 'en-AE'],
+            CN: ['CNY', 'zh-CN'], HK: ['HKD', 'zh-HK'], TW: ['TWD', 'zh-TW'], JP: ['JPY', 'ja-JP'],
+            KR: ['KRW', 'ko-KR'], MY: ['MYR', 'ms-MY'], TH: ['THB', 'th-TH'], VN: ['VND', 'vi-VN'],
+            ID: ['IDR', 'id-ID'], SA: ['SAR', 'ar-SA'], IL: ['ILS', 'he-IL'],
+            DE: ['EUR', 'de-DE'], AT: ['EUR', 'de-AT'], CH: ['CHF', 'de-CH'], FR: ['EUR', 'fr-FR'],
+            BE: ['EUR', 'fr-BE'], IT: ['EUR', 'it-IT'], ES: ['EUR', 'es-ES'], PT: ['EUR', 'pt-PT'],
+            NL: ['EUR', 'nl-NL'], FI: ['EUR', 'fi-FI'], SE: ['SEK', 'sv-SE'], NO: ['NOK', 'nb-NO'],
+            DK: ['DKK', 'da-DK'], PL: ['PLN', 'pl-PL'], CZ: ['CZK', 'cs-CZ'], HU: ['HUF', 'hu-HU'],
+            TR: ['TRY', 'tr-TR'], BR: ['BRL', 'pt-BR'], MX: ['MXN', 'es-MX']
+        };
+
+        function googleTargetFor(locale) {
+            const base = String(locale).split('-')[0];
+            if (base === 'en') return 'en';
+            if (base === 'zh') return /-(HK|TW|MO)$/.test(locale) ? 'zh-TW' : 'zh-CN';
+            if (base === 'nb') return 'no';
+            return base;
+        }
+
+        async function fetchWithTimeout(url, ms) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), ms);
+            try {
+                const res = await fetch(url, { signal: controller.signal });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return await res.json();
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function detectCountry() {
+            const sources = ['https://ipapi.co/json/', 'https://ipwho.is/'];
+            for (const url of sources) {
+                try {
+                    const data = await fetchWithTimeout(url, 4000);
+                    if (data && typeof data.country_code === 'string') {
+                        return data.country_code.toUpperCase();
+                    }
+                } catch (e) { }
+            }
+            return null;
+        }
+
+        async function loadLiveRates() {
+            try {
+                const data = await fetchWithTimeout('https://open.er-api.com/v6/latest/USD', 5000);
+                if (data && data.rates) {
+                    Object.keys(conversionRates).forEach(code => {
+                        if (code !== 'USD' && typeof data.rates[code] === 'number') {
+                            conversionRates[code] = data.rates[code];
+                        }
+                    });
+                }
+            } catch (e) { }
+        }
+
+        function ensureOption(selectEl, value, label) {
+            if (!selectEl) return;
+            const exists = Array.from(selectEl.options).some(o => o.value === value);
+            if (!exists) {
+                const opt = document.createElement('option');
+                opt.value = value;
+                opt.textContent = label;
+                opt.className = 'bg-obsidian text-cream';
+                selectEl.appendChild(opt);
+            }
+        }
+
+        function getTranslateCookie() {
+            const m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);
+            return m ? decodeURIComponent(m[1]) : '';
+        }
+
+        function setTranslateCookie(target) {
+            const value = '/en/' + target;
+            document.cookie = 'googtrans=' + value + '; path=/';
+            return getTranslateCookie() === value;
+        }
+
+        function setSiteLanguage(target) {
+            if (setTranslateCookie(target)) {
+                location.reload();
+            }
+        }
+
+        async function initLocalization() {
+            try {
+                const results = await Promise.all([detectCountry(), loadLiveRates()]);
+                const country = results[0];
+                const profile = COUNTRY_PROFILE[country] || COUNTRY_PROFILE.US;
+                const currencyCode = profile[0];
+                currentLocale = profile[1];
+                currentCurrency = conversionRates[currencyCode] !== undefined ? currencyCode : 'USD';
+
+                const currencySelect = document.getElementById('currency-select');
+                ensureOption(currencySelect, currentCurrency, currentCurrency);
+                currencySelect.value = currentCurrency;
+
+                if (!getTranslateCookie()) {
+                    const auto = googleTargetFor(currentLocale);
+                    if (auto !== 'en' && setTranslateCookie(auto)) {
+                        location.reload();
+                        return;
+                    }
+                }
+                const target = getTranslateCookie().split('/').pop() || 'en';
+                const langSelect = document.getElementById('lang-select');
+                ensureOption(langSelect, target, target);
+                langSelect.value = target;
+
+                renderProducts();
+                updateVaultUI();
+            } catch (e) { }
+        }
 
         const cryptoWallets = {
             BTC: 'bc1q7g9cjpc4686m4tzdjmajpray4ats4xjgvh3x8j',
@@ -1668,6 +1612,9 @@
             BNB: '0x3Fb9BCa7d1b522BaD0df026D1B76F8AB7F2CafCE'
         };
 
+        // -------------------------------------------------------------
+        // TACTILE AUDIO SYNTHESIZER (WEB AUDIO API)
+        // -------------------------------------------------------------
         function playClickSound() {
             if (!audioEnabled) return;
             try {
@@ -1720,6 +1667,9 @@
             }
         }
 
+        // -------------------------------------------------------------
+        // CURRENCY FORMATTER
+        // -------------------------------------------------------------
         function formatPrice(amountInUSD) {
             if (cryptoRates[currentCurrency] !== undefined) {
                 const cryptoValue = amountInUSD * cryptoRates[currentCurrency];
@@ -1741,19 +1691,15 @@
         }
 
         function updateCurrencyDisplay() {
-            currentCurrency = document.getElementById('currency-select').value;
+            const select = document.getElementById('currency-select');
+            currentCurrency = select.value;
             renderProducts();
             updateVaultUI();
             playClickSound();
         }
 
-        function setSiteLanguage(target) {
-            document.cookie = 'googtrans=/en/' + target + '; path=/';
-            location.reload();
-        }
-
         // -------------------------------------------------------------
-        // GLASS SHATTER EFFECT
+        // GLASS SHATTER & EXTRACT EFFECT ENGINE
         // -------------------------------------------------------------
         let shatterShards = [];
         let shatterAnimRunning = false;
@@ -1773,9 +1719,10 @@
 
             const centerX = rect.left + rect.width * 0.5;
             const centerY = rect.top + rect.height * 0.42;
+            const shardCount = 34;
 
-            for (let i = 0; i < 34; i++) {
-                const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.25;
+            for (let i = 0; i < shardCount; i++) {
+                const angle = (Math.PI * 2 * i) / shardCount + (Math.random() - 0.5) * 0.25;
                 const speed = 2.6 + Math.random() * 6.4;
                 const size = 9 + Math.random() * 16;
                 const poly = [];
@@ -1805,12 +1752,17 @@
                 requestAnimationFrame(stepGlassShatter);
             }
 
-            setTimeout(() => { if (typeof callback === 'function') callback(); }, 260);
+            setTimeout(() => {
+                if (typeof callback === 'function') callback();
+            }, 260);
         }
 
         function stepGlassShatter() {
             const canvas = document.getElementById('glass-shatter-canvas');
-            if (!canvas) { shatterAnimRunning = false; return; }
+            if (!canvas) {
+                shatterAnimRunning = false;
+                return;
+            }
             const ctx = canvas.getContext('2d');
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             if (canvas.width !== Math.floor(window.innerWidth * dpr) || canvas.height !== Math.floor(window.innerHeight * dpr)) {
@@ -1822,46 +1774,76 @@
 
             for (let i = shatterShards.length - 1; i >= 0; i--) {
                 const s = shatterShards[i];
-                s.x += s.vx; s.y += s.vy; s.vy += 0.14; s.vx *= 0.985; s.rot += s.vRot; s.alpha -= s.decay;
-                if (s.alpha <= 0) { shatterShards.splice(i, 1); continue; }
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.14;
+                s.vx *= 0.985;
+                s.rot += s.vRot;
+                s.alpha -= s.decay;
+
+                if (s.alpha <= 0) {
+                    shatterShards.splice(i, 1);
+                    continue;
+                }
 
                 ctx.save();
                 ctx.translate(s.x, s.y);
                 ctx.rotate(s.rot);
                 ctx.beginPath();
-                s.poly.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+                s.poly.forEach((pt, idx) => {
+                    if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                    else ctx.lineTo(pt.x, pt.y);
+                });
                 ctx.closePath();
-                ctx.fillStyle = s.isGoldEdge ? `rgba(251, 240, 185, ${s.alpha * 0.24})` : `rgba(215, 236, 255, ${s.alpha * 0.20})`;
+
+                ctx.fillStyle = s.isGoldEdge
+                    ? `rgba(251, 240, 185, ${s.alpha * 0.24})`
+                    : `rgba(215, 236, 255, ${s.alpha * 0.20})`;
                 ctx.fill();
-                ctx.strokeStyle = s.isGoldEdge ? `rgba(240, 210, 120, ${s.alpha * 0.85})` : `rgba(255, 255, 255, ${s.alpha * 0.72})`;
+
+                ctx.strokeStyle = s.isGoldEdge
+                    ? `rgba(240, 210, 120, ${s.alpha * 0.85})`
+                    : `rgba(255, 255, 255, ${s.alpha * 0.72})`;
                 ctx.lineWidth = 1;
                 ctx.stroke();
                 ctx.restore();
             }
 
-            if (shatterShards.length > 0) requestAnimationFrame(stepGlassShatter);
-            else { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); shatterAnimRunning = false; }
+            if (shatterShards.length > 0) {
+                requestAnimationFrame(stepGlassShatter);
+            } else {
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                shatterAnimRunning = false;
+            }
         }
 
         // -------------------------------------------------------------
-        // 3D CARD TILT & PRODUCT GRID
+        // 3D CARD TILT BINDING
         // -------------------------------------------------------------
         function bind3DTiltCards() {
-            document.querySelectorAll('.tilt-card-3d').forEach(card => {
+            const cards = document.querySelectorAll('.tilt-card-3d');
+            cards.forEach(card => {
                 if (card.dataset.tiltBound === '1') return;
                 card.dataset.tiltBound = '1';
+
                 card.addEventListener('mousemove', (e) => {
                     const rect = card.getBoundingClientRect();
                     const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
                     const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-                    card.style.transform = `perspective(1000px) rotateX(${(-ny * 11).toFixed(2)}deg) rotateY(${(nx * 11).toFixed(2)}deg) translateY(-4px)`;
+                    const rotY = nx * 11;
+                    const rotX = -ny * 11;
+                    card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
                 });
+
                 card.addEventListener('mouseleave', () => {
                     card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
                 });
             });
         }
 
+        // -------------------------------------------------------------
+        // RENDER PRODUCT GRID
+        // -------------------------------------------------------------
         function renderProducts() {
             const grid = document.getElementById('product-grid');
             if (!grid) return;
@@ -1870,7 +1852,10 @@
                 const inv = getDailyInventoryStatus(product, idx);
                 const badgeStyle = inv.isSoldOutToday
                     ? 'bg-red-950/90 border-red-400/60 text-red-200'
-                    : (inv.isCritical ? 'bg-amber-950/90 border-amber-400/70 text-amber-200' : 'bg-obsidian/80 border-gold/50 text-gold');
+                    : (inv.isCritical
+                        ? 'bg-amber-950/90 border-amber-400/70 text-amber-200'
+                        : 'bg-obsidian/80 border-gold/50 text-gold');
+
                 const dotColor = inv.isSoldOutToday ? 'bg-red-400' : 'bg-amber-400 animate-ping';
                 const fillPct = inv.totalDaily > 0 ? Math.round((inv.remaining / inv.totalDaily) * 100) : 0;
 
@@ -1878,8 +1863,12 @@
                 <div class="glass-card rounded-3xl overflow-hidden tilt-card-3d flex flex-col justify-between group relative">
                     <div class="foil-sheen"></div>
                     <div class="relative overflow-hidden aspect-square bg-obsidian/70">
-                        <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" onerror="this.onerror=null; this.src='${product.altImage}';">
-                        <div class="absolute top-4 left-4 bg-obsidian/80 backdrop-blur-md px-3.5 py-1 rounded-full border border-gold/40 text-[9px] text-gold uppercase tracking-widest font-semibold">${product.tag}</div>
+                        <img src="${product.image}" alt="${product.title}" 
+                             class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700" 
+                             onerror="this.onerror=null; this.src='${product.altImage}';">
+                        <div class="absolute top-4 left-4 bg-obsidian/80 backdrop-blur-md px-3.5 py-1 rounded-full border border-gold/40 text-[9px] text-gold uppercase tracking-widest font-semibold">
+                            ${product.tag}
+                        </div>
                         <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-1.5 rounded-xl backdrop-blur-md border ${badgeStyle}">
                             <div class="flex items-center space-x-2">
                                 <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
@@ -1891,9 +1880,15 @@
 
                     <div class="p-6 flex flex-col justify-between flex-grow space-y-4">
                         <div>
-                            <h3 class="font-cinzel text-xl text-cream group-hover:text-gold transition-colors leading-tight">${product.title}</h3>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-cinzel text-xl text-cream group-hover:text-gold transition-colors leading-tight">${product.title}</h3>
+                            </div>
                             <div class="font-cinzel text-xl text-gold font-light mt-2">${formatPrice(product.basePriceUSD)}</div>
-                            <p class="text-xs text-gray-300/80 font-light mt-2 line-clamp-2 leading-relaxed">${product.description}</p>
+                            <p class="text-xs text-gray-300/80 font-light mt-2 line-clamp-2 leading-relaxed">
+                                ${product.description}
+                            </p>
+
+                            <!-- Daily Scarcity Meter -->
                             <div class="mt-4 pt-3 border-t border-white/10 space-y-1.5">
                                 <div class="flex items-center justify-between text-[10px]">
                                     <span class="${inv.isCritical ? 'text-amber-300' : 'text-gray-300'} font-medium tracking-wide">
@@ -1907,25 +1902,34 @@
                         </div>
 
                         <div class="pt-4 border-t border-white/10 flex items-center gap-3">
-                            <button onclick="openProductCustomizer('${product.id}', this)" class="flex-1 py-3 border border-white/20 hover:border-gold text-cream text-[11px] uppercase tracking-wider rounded-xl transition-all">Customizer</button>
+                            <button onclick="openProductCustomizer('${product.id}', this)" class="flex-1 py-3 border border-white/20 hover:border-gold text-cream text-[11px] uppercase tracking-wider rounded-xl transition-all">
+                                Customizer
+                            </button>
                             <button onclick="addToVault('${product.id}', this)" class="flex-1 py-3 bg-gold/15 hover:bg-gold text-gold hover:text-obsidian border border-gold/50 text-[11px] uppercase tracking-wider rounded-xl transition-all font-semibold">
                                 ${inv.isSoldOutToday ? 'Join Waitlist' : 'Reserve Vault'}
                             </button>
                         </div>
                     </div>
-                </div>`;
+                </div>
+            `;
             }).join('');
 
-            const select = document.getElementById('creation-select');
-            if (select) {
-                select.innerHTML = products.map(p => `<option value="${p.title}">${p.title} ($${p.basePriceUSD.toLocaleString()})</option>`).join('') + `<option value="Bespoke Private Commission">Bespoke Private Commission</option>`;
-            }
+            renderCreationDropdown();
             updateDailyUrgencyBanner();
             bind3DTiltCards();
         }
 
+        function renderCreationDropdown() {
+            const select = document.getElementById('creation-select');
+            if (!select) return;
+
+            select.innerHTML = products.map(product => 
+                `<option value="${product.title}">${product.title} ($${product.basePriceUSD.toLocaleString()})</option>`
+            ).join('') + `<option value="Bespoke Private Commission">Bespoke Private Commission</option>`;
+        }
+
         // -------------------------------------------------------------
-        // CUSTOMIZER & VAULT MODALS
+        // PRODUCT CUSTOMIZER ENGINE & MODAL
         // -------------------------------------------------------------
         function openProductCustomizer(productId, triggerEl = null) {
             playClickSound();
@@ -1955,20 +1959,38 @@
             const totalPriceUSD = p.basePriceUSD + p.hardwareAddon + p.leatherAddon;
             const inv = getDailyInventoryStatus(p, p.productIndex || 0);
 
-            document.getElementById('modal-product-content').innerHTML = `
+            const modalContent = document.getElementById('modal-product-content');
+            modalContent.innerHTML = `
                 <div class="bg-obsidian aspect-square relative">
                     <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='${p.altImage}';">
-                    ${p.monogram ? `<div class="absolute bottom-6 right-6 bg-obsidian/90 border border-gold px-4 py-2 rounded-lg text-gold font-cinzel text-lg tracking-widest shadow-2xl">${p.monogram}</div>` : ''}
+                    ${p.monogram ? `
+                        <div class="absolute bottom-6 right-6 bg-obsidian/90 border border-gold px-4 py-2 rounded-lg text-gold font-cinzel text-lg tracking-widest shadow-2xl">
+                            ${p.monogram}
+                        </div>
+                    ` : ''}
                 </div>
+
                 <div class="p-8 flex flex-col justify-between space-y-6">
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <div class="text-[9px] text-gold uppercase tracking-widest font-semibold">${p.tag}</div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-[9px] text-amber-300 uppercase tracking-widest font-bold">${inv.statusLabel}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-[9px] text-amber-300 uppercase tracking-widest font-bold">
+                                ${inv.statusLabel}
+                            </span>
                         </div>
                         <h3 class="font-cinzel text-2xl text-cream mt-1">${p.title}</h3>
-                        <div class="font-cinzel text-2xl text-gold mt-2 font-light">${formatPrice(totalPriceUSD)}</div>
-                        <p class="text-xs text-gray-300 font-light mt-3 leading-relaxed">${p.description}</p>
+                        <div id="modal-calculated-price" class="font-cinzel text-2xl text-gold mt-2 font-light">${formatPrice(totalPriceUSD)}</div>
+                        
+                        <p class="text-xs text-gray-300 font-light mt-3 leading-relaxed">
+                            ${p.description}
+                        </p>
+
+                        <div class="mt-3 px-3 py-2 rounded-xl bg-obsidian border border-gold/25 text-[10px] text-amber-200 flex items-center space-x-2">
+                            <i class="fa-solid fa-clock text-gold"></i>
+                            <span>${inv.urgencyText} · Resets daily at 00:00</span>
+                        </div>
+
+                        <!-- Bespoke Options Controls -->
                         <div class="mt-5 space-y-4 pt-4 border-t border-white/10 text-xs">
                             <div>
                                 <label class="block text-[10px] text-gray-400 uppercase tracking-widest mb-1.5">1. Hardware & Lockwork Alloy</label>
@@ -1978,75 +2000,106 @@
                                     <option value="18K Rose Gold" ${p.hardware === '18K Rose Gold' ? 'selected' : ''}>18K Solid Rose Gold (+$10,000 USD)</option>
                                 </select>
                             </div>
+
                             <div>
                                 <label class="block text-[10px] text-gray-400 uppercase tracking-widest mb-1.5">2. Rare Exotic Material Selection</label>
                                 <select onchange="updateCustomizerOption('leather', this.value)" class="w-full bg-obsidian border border-gold/40 rounded-xl px-3 py-2 text-cream outline-none">
                                     <option value="French Calfskin" ${p.leather === 'French Calfskin' ? 'selected' : ''}>Signature Atelier Finish (Included)</option>
                                     <option value="Porosus Crocodile" ${p.leather === 'Porosus Crocodile' ? 'selected' : ''}>Rare Porosus Crocodile Trim (+$40,000 USD)</option>
+                                    <option value="Chèvre Leather" ${p.leather === 'Chèvre Leather' ? 'selected' : ''}>French Chèvre Kidskin Lining (+$15,000 USD)</option>
                                 </select>
                             </div>
+
                             <div>
-                                <label class="block text-[10px] text-gray-400 uppercase tracking-widest mb-1.5">3. Gold Monogram Engraving</label>
+                                <label class="block text-[10px] text-gray-400 uppercase tracking-widest mb-1.5">3. Gold Monogram Engraving (Max 3 Letters)</label>
                                 <input type="text" maxlength="3" value="${p.monogram}" oninput="updateCustomizerOption('monogram', this.value.toUpperCase())" placeholder="e.g. MZ" class="w-full bg-obsidian border border-gold/40 rounded-xl px-3 py-2 text-cream font-cinzel tracking-widest outline-none uppercase">
                             </div>
                         </div>
                     </div>
-                    <button onclick="addCustomizedToVault()" class="w-full py-4 bg-gold text-obsidian font-bold text-xs uppercase tracking-[0.2em] rounded-xl hover:bg-gold-light transition-all">
-                        Add Customized Piece to Vault
+
+                    <button onclick="addCustomizedToVault()" class="w-full py-4 bg-gold text-obsidian font-bold text-xs uppercase tracking-[0.2em] rounded-xl hover:bg-gold-light transition-all shadow-[0_0_20px_rgba(240,210,120,0.4)]">
+                        ${inv.isSoldOutToday ? 'Lock Priority Waitlist Slot' : 'Add Customized Piece to Vault'}
                     </button>
-                </div>`;
+                </div>
+            `;
         }
 
         function updateCustomizerOption(key, val) {
             playClickSound();
             if (!selectedCustomizerProduct) return;
+
             if (key === 'hardware') {
                 selectedCustomizerProduct.hardware = val;
                 selectedCustomizerProduct.hardwareAddon = val === 'Solid Platinum' ? 25000 : (val === '18K Rose Gold' ? 10000 : 0);
             } else if (key === 'leather') {
                 selectedCustomizerProduct.leather = val;
-                selectedCustomizerProduct.leatherAddon = val === 'Porosus Crocodile' ? 40000 : 0;
+                selectedCustomizerProduct.leatherAddon = val === 'Porosus Crocodile' ? 40000 : (val === 'Chèvre Leather' ? 15000 : 0);
             } else if (key === 'monogram') {
                 selectedCustomizerProduct.monogram = val;
             }
+
             updateCustomizerModalUI();
         }
 
         function addCustomizedToVault() {
             if (!selectedCustomizerProduct) return;
             const finalUSD = selectedCustomizerProduct.basePriceUSD + selectedCustomizerProduct.hardwareAddon + selectedCustomizerProduct.leatherAddon;
+            
             vault.push({
                 ...selectedCustomizerProduct,
                 priceUSD: finalUSD,
-                title: `${selectedCustomizerProduct.title} (${selectedCustomizerProduct.hardware}${selectedCustomizerProduct.monogram ? ' / ' + selectedCustomizerProduct.monogram : ''})`
+                quantity: 1,
+                title: `${selectedCustomizerProduct.title} (${selectedCustomizerProduct.hardware} / ${selectedCustomizerProduct.leather}${selectedCustomizerProduct.monogram ? ' / Engraved: ' + selectedCustomizerProduct.monogram : ''})`
             });
+
             closeProductModal();
             updateVaultUI();
             toggleVaultModal(true);
         }
 
-        function closeProductModal() { document.getElementById('product-detail-modal').classList.add('hidden'); }
+        function closeProductModal() {
+            document.getElementById('product-detail-modal').classList.add('hidden');
+        }
 
+        // -------------------------------------------------------------
+        // PRIVATE VAULT LOGIC
+        // -------------------------------------------------------------
         function addToVault(productId, triggerEl = null) {
             playClickSound();
             const product = products.find(p => p.id === productId);
             if (!product) return;
+
             triggerGlassShatterExtract(triggerEl, () => {
-                vault.push({ ...product, priceUSD: product.basePriceUSD });
+                vault.push({
+                    ...product,
+                    priceUSD: product.basePriceUSD,
+                    quantity: 1
+                });
+
                 updateVaultUI();
                 toggleVaultModal(true);
             });
         }
 
-        function removeFromVault(index) { playClickSound(); vault.splice(index, 1); updateVaultUI(); }
+        function removeFromVault(index) {
+            playClickSound();
+            vault.splice(index, 1);
+            updateVaultUI();
+        }
 
         function updateVaultUI() {
-            document.getElementById('vault-count-badge').innerText = vault.length;
+            const badge = document.getElementById('vault-count-badge');
+            badge.innerText = vault.length;
+
             const container = document.getElementById('vault-items-container');
             const totalPriceEl = document.getElementById('vault-total-price');
 
             if (vault.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-gray-500 font-light text-xs uppercase tracking-widest">Your Vault is currently empty.</div>`;
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-500 font-light text-xs uppercase tracking-widest">
+                        Your Vault is currently empty.
+                    </div>
+                `;
                 totalPriceEl.innerText = formatPrice(0);
                 return;
             }
@@ -2061,23 +2114,32 @@
                             <h4 class="font-cinzel text-sm text-cream leading-tight">${item.title}</h4>
                             <div class="text-xs text-gold mt-1">${formatPrice(item.priceUSD)}</div>
                         </div>
-                        <button onclick="removeFromVault(${idx})" class="text-gray-500 hover:text-red-400 text-sm"><i class="fa-solid fa-trash-can"></i></button>
-                    </div>`;
+                        <button onclick="removeFromVault(${idx})" class="text-gray-500 hover:text-red-400 text-sm">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
             }).join('');
+
             totalPriceEl.innerText = formatPrice(totalUSD);
         }
 
         function toggleVaultModal(open) {
             playClickSound();
             const modal = document.getElementById('vault-modal');
-            open ? modal.classList.remove('hidden') : modal.classList.add('hidden');
+            if (open) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
         }
 
         function proceedVaultToSalon() {
             toggleVaultModal(false);
-            document.getElementById('salon')?.scrollIntoView({ behavior: 'smooth' });
+            const salon = document.getElementById('salon');
+            if (salon) salon.scrollIntoView({ behavior: 'smooth' });
         }
 
+        // -------------------------------------------------------------
+        // ON-CHAIN CERTIFICATE MODAL LOGIC
+        // -------------------------------------------------------------
         function openCertificateModal(serialCode = 'MZ-2026-8899', title = 'Astrum Table - Cosmic Exploration Series') {
             playClickSound();
             document.getElementById('cert-serial').innerText = serialCode;
@@ -2086,12 +2148,18 @@
         }
 
         function generateCertificateFromInput() {
-            const code = document.getElementById('serial-search-input').value.trim() || 'MZ-2026-8899';
+            const input = document.getElementById('serial-search-input');
+            const code = input.value.trim() || 'MZ-2026-8899';
             openCertificateModal(code, 'Bespoke On-Chain Masterpiece');
         }
 
-        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); }
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
 
+        // -------------------------------------------------------------
+        // SALON TAB SWITCHING & CRYPTO SETTLEMENT
+        // -------------------------------------------------------------
         function switchSalonTab(tab) {
             playClickSound();
             const form = document.getElementById('salon-form');
@@ -2100,11 +2168,13 @@
             const tabCrypto = document.getElementById('tab-crypto');
 
             if (tab === 'inquiry') {
-                form.classList.remove('hidden'); crypto.classList.add('hidden');
+                form.classList.remove('hidden');
+                crypto.classList.add('hidden');
                 tabInquiry.className = "pb-4 px-6 text-xs uppercase tracking-widest text-gold border-b-2 border-gold font-semibold transition-all";
                 tabCrypto.className = "pb-4 px-6 text-xs uppercase tracking-widest text-gray-400 hover:text-gold border-b-2 border-transparent transition-all";
             } else {
-                form.classList.add('hidden'); crypto.classList.remove('hidden');
+                form.classList.add('hidden');
+                crypto.classList.remove('hidden');
                 tabCrypto.className = "pb-4 px-6 text-xs uppercase tracking-widest text-gold border-b-2 border-gold font-semibold transition-all";
                 tabInquiry.className = "pb-4 px-6 text-xs uppercase tracking-widest text-gray-400 hover:text-gold border-b-2 border-transparent transition-all";
             }
@@ -2115,8 +2185,10 @@
             document.querySelectorAll('.crypto-net-btn').forEach(btn => {
                 btn.className = "crypto-net-btn py-3 border border-white/10 text-gray-300 rounded-xl text-xs font-semibold uppercase tracking-wider hover:border-gold";
             });
+
             const activeBtn = document.getElementById(`net-${net}`);
             if (activeBtn) activeBtn.className = "crypto-net-btn py-3 border border-gold bg-gold/10 text-gold rounded-xl text-xs font-semibold uppercase tracking-wider";
+
             const addr = cryptoWallets[net] || cryptoWallets.BTC;
             document.getElementById('crypto-address-input').value = addr;
             document.getElementById('crypto-label').innerText = `${net} Treasury Wallet Address`;
@@ -2128,13 +2200,63 @@
             const input = document.getElementById('crypto-address-input');
             input.select();
             document.execCommand('copy');
+            
+            const btn = event.currentTarget;
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-check"></i><span>Copied</span>`;
+            setTimeout(() => { btn.innerHTML = orig; }, 2000);
         }
 
-        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
 
         // -------------------------------------------------------------
-        // INTERACTIVE 3D LOGO CONTROLLER
+        // ASYNCHRONOUS FORM SUBMISSION
         // -------------------------------------------------------------
+        document.getElementById('salon-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = document.getElementById('submit-salon-btn');
+            
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Transmitting VIP Concierge Request...';
+            }
+
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).catch(err => console.log('Silent transmission sent.'));
+
+            setTimeout(() => {
+                alert('Your Private Concierge Request has been transmitted to Maison Zoria Geneva. A Diplomatic Representative will contact you shortly.');
+                form.reset();
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Submit Private Concierge Request';
+                }
+            }, 300);
+        });
+
+        // -------------------------------------------------------------
+        // INTERACTIVE 180°+ 3D LOGO CONTROLLER
+        // -------------------------------------------------------------
+        let logoRotY = 0;
+        let logoTargetRotY = 0;
+        let logoTiltX = 0;
+        let logoTargetTiltX = 0;
+        let isDraggingLogo = false;
+        let logoDragStartX = 0;
+        let logoDragStartY = 0;
+        let logoBaseRotY = 0;
+
+        function flipLogo180() {
+            playClickSound();
+            logoTargetRotY += 180;
+        }
+
         async function init3DLogoController() {
             const emblem = document.getElementById('hero-3d-logo');
             const canvas = document.getElementById('hero-3d-canvas');
@@ -2146,7 +2268,12 @@
                 const THREE = await import('three');
                 const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
 
-                const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+                const renderer = new THREE.WebGLRenderer({
+                    canvas,
+                    alpha: true,
+                    antialias: true,
+                    powerPreference: 'high-performance'
+                });
                 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 renderer.setSize(emblem.clientWidth, emblem.clientHeight, false);
                 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -2161,43 +2288,251 @@
                 const keyLight = new THREE.DirectionalLight(0xffedc2, 2.7);
                 keyLight.position.set(-2.8, 3.2, 4.5);
                 scene.add(keyLight);
+                const fillLight = new THREE.DirectionalLight(0xd5e2ff, 1.15);
+                fillLight.position.set(3.5, 0.8, 2.2);
+                scene.add(fillLight);
+                const rimLight = new THREE.DirectionalLight(0xffc85a, 2.1);
+                rimLight.position.set(0.4, 2.0, -3.0);
+                scene.add(rimLight);
 
                 const modelRoot = new THREE.Group();
                 scene.add(modelRoot);
 
                 const loader = new GLTFLoader();
+
+                // Support compressed GLB exports (Draco / Meshopt) — harmless if the file isn't compressed.
+                try {
+                    const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
+                    const draco = new DRACOLoader();
+                    draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+                    loader.setDRACOLoader(draco);
+                } catch (e) { console.warn('Draco decoder unavailable:', e); }
+                try {
+                    const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
+                    loader.setMeshoptDecoder(MeshoptDecoder);
+                } catch (e) { console.warn('Meshopt decoder unavailable:', e); }
+
+                // Fetch the GLB ourselves so a 404 / Git-LFS pointer / HTML error page gives a clear message.
                 const glbCandidates = [
                     new URL('./mz_badge.glb', document.baseURI).href,
                     'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/mz_badge.glb'
                 ];
-                let gltf = null;
+                let gltf = null, glbError = null;
                 for (const url of glbCandidates) {
                     try {
                         const res = await fetch(url, { cache: 'no-cache' });
-                        if (!res.ok) continue;
+                        if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url);
                         const buf = await res.arrayBuffer();
-                        if (new TextDecoder().decode(buf.slice(0, 4)) !== 'glTF') continue;
+                        if (new TextDecoder().decode(buf.slice(0, 4)) !== 'glTF') {
+                            throw new Error('Not a valid GLB (404 page or Git LFS pointer?) at ' + url);
+                        }
                         gltf = await loader.parseAsync(buf, url.substring(0, url.lastIndexOf('/') + 1));
                         break;
-                    } catch (e) {}
+                    } catch (e) {
+                        glbError = e;
+                        console.warn('GLB load attempt failed:', e);
+                    }
                 }
-                if (!gltf) throw new Error('GLB unavailable');
+                if (!gltf) throw glbError || new Error('GLB could not be loaded');
                 const model = gltf.scene;
                 modelRoot.add(model);
 
+                // Metallic materials render black without an environment map on this dark page.
+                try {
+                    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+                    const pmrem = new THREE.PMREMGenerator(renderer);
+                    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+                    model.traverse((o) => {
+                        if (!o.isMesh || !o.material) return;
+                        (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+                            if (m.isMeshStandardMaterial && m.metalness > 0.3 && !m.envMap) {
+                                m.envMap = envTex;
+                                m.envMapIntensity = 1.0;
+                                m.needsUpdate = true;
+                            }
+                        });
+                    });
+                } catch (e) { console.warn('Environment lighting unavailable:', e); }
+
+                // Center the imported asset while preserving its source geometry and proportions.
                 const bounds = new THREE.Box3().setFromObject(model);
                 const center = bounds.getCenter(new THREE.Vector3());
                 const size = bounds.getSize(new THREE.Vector3());
-                const fitScale = 1.46 / (Math.max(size.x, size.y) || 1);
+                // Scale first, then offset by the SCALED center, so the badge sits exactly at the origin
+                // (the old order left it ~1.4 units toward the camera, which made it huge and cropped).
+                const maxDim = Math.max(size.x, size.y) || 1;
+                const fitScale = 1.46 / maxDim;
                 model.scale.setScalar(fitScale);
                 model.position.copy(center).multiplyScalar(-fitScale);
 
                 if (loading) loading.classList.add('is-hidden');
 
-                let logoRotY = 0, logoTargetRotY = 0, logoTiltX = 0, logoTargetTiltX = 0;
-                let isDraggingLogo = false, logoDragStartX = 0, logoDragStartY = 0, logoBaseRotY = 0;
+                let logoRotY = 0;
+                let logoTargetRotY = 0;
+                let logoTiltX = 0;
+                let logoTargetTiltX = 0;
+                let isDraggingLogo = false;
+                let logoDragStartX = 0;
+                let logoDragStartY = 0;
+                let logoBaseRotY = 0;
 
-                window.flipLogo180 = () => { playClickSound(); logoTargetRotY += Math.PI; };
+                function flipLogo180() {
+                    playClickSound();
+                    logoTargetRotY += Math.PI;
+                }
+                window.flipLogo180 = flipLogo180;
+
+                // ---- Game-style click feel: press-in squash, tilt toward the press point, spring-back overshoot,
+                //      gold spark burst, shockwave ring, haptic buzz ----
+                const pressGroup = new THREE.Group();
+                scene.add(pressGroup);
+                pressGroup.add(modelRoot); // re-parent: pressGroup carries the press/tilt/squash, modelRoot keeps spin
+                const sp = {
+                    s:  { x: 1, v: 0, t: 1 },  // scale
+                    rx: { x: 0, v: 0, t: 0 },  // tilt X
+                    ry: { x: 0, v: 0, t: 0 }   // tilt Y
+                };
+                const stepSpring = (o) => { o.v += (o.t - o.x) * 0.2; o.v *= 0.74; o.x += o.v; };
+
+                const sparkTex = (() => {
+                    const c = document.createElement('canvas');
+                    c.width = c.height = 64;
+                    const g = c.getContext('2d');
+                    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+                    gr.addColorStop(0, 'rgba(255,246,214,1)');
+                    gr.addColorStop(0.35, 'rgba(255,205,95,0.85)');
+                    gr.addColorStop(1, 'rgba(255,190,70,0)');
+                    g.fillStyle = gr;
+                    g.fillRect(0, 0, 64, 64);
+                    const t = new THREE.CanvasTexture(c);
+                    t.colorSpace = THREE.SRGBColorSpace;
+                    return t;
+                })();
+                const bursts = [];
+                const clickRaycaster = new THREE.Raycaster();
+                const clickPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.25);
+
+                function pointerToWorld(e) {
+                    const r = emblem.getBoundingClientRect();
+                    const ndc = new THREE.Vector2(
+                        ((e.clientX - r.left) / r.width) * 2 - 1,
+                        -(((e.clientY - r.top) / r.height) * 2 - 1)
+                    );
+                    clickRaycaster.setFromCamera(ndc, camera);
+                    const hit = new THREE.Vector3();
+                    return clickRaycaster.ray.intersectPlane(clickPlane, hit) ? hit : new THREE.Vector3(0, 0, 0.25);
+                }
+
+                function spawnBurst(origin) {
+                    const n = 48;
+                    const pos = new Float32Array(n * 3);
+                    const vel = [];
+                    for (let i = 0; i < n; i++) {
+                        pos[i * 3] = origin.x; pos[i * 3 + 1] = origin.y; pos[i * 3 + 2] = origin.z;
+                        const a = Math.random() * Math.PI * 2;
+                        const spd = 0.45 + Math.random() * 1.25;
+                        vel.push(new THREE.Vector3(Math.cos(a) * spd, Math.sin(a) * spd + 0.25, (Math.random() - 0.5) * 0.7));
+                    }
+                    const geo = new THREE.BufferGeometry();
+                    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+                    const mat = new THREE.PointsMaterial({
+                        map: sparkTex, size: 0.09, color: 0xffd37a, transparent: true,
+                        depthWrite: false, blending: THREE.AdditiveBlending
+                    });
+                    const points = new THREE.Points(geo, mat);
+                    points.frustumCulled = false;
+                    scene.add(points);
+
+                    const ringMat = new THREE.MeshBasicMaterial({
+                        color: 0xffcf70, transparent: true, opacity: 0.9, side: THREE.DoubleSide,
+                        depthWrite: false, blending: THREE.AdditiveBlending
+                    });
+                    const ring = new THREE.Mesh(new THREE.RingGeometry(0.15, 0.185, 64), ringMat);
+                    ring.position.copy(origin);
+                    scene.add(ring);
+
+                    bursts.push({ points, geo, mat, vel, ring, ringMat, life: 0 });
+                }
+
+                function updateBursts(dt) {
+                    for (let i = bursts.length - 1; i >= 0; i--) {
+                        const b = bursts[i];
+                        b.life += dt;
+                        const k = b.life / 0.95;
+                        if (k >= 1) {
+                            scene.remove(b.points); scene.remove(b.ring);
+                            b.geo.dispose(); b.mat.dispose(); b.ring.geometry.dispose(); b.ringMat.dispose();
+                            bursts.splice(i, 1);
+                            continue;
+                        }
+                        const arr = b.geo.attributes.position.array;
+                        for (let j = 0; j < b.vel.length; j++) {
+                            const v = b.vel[j];
+                            v.y -= 1.2 * dt;
+                            v.multiplyScalar(1 - 1.4 * dt);
+                            arr[j * 3] += v.x * dt; arr[j * 3 + 1] += v.y * dt; arr[j * 3 + 2] += v.z * dt;
+                        }
+                        b.geo.attributes.position.needsUpdate = true;
+                        b.mat.opacity = Math.pow(1 - k, 1.4);
+                        b.ring.scale.setScalar(1 + k * 6.5);
+                        b.ringMat.opacity = 0.9 * Math.pow(1 - k, 2);
+                    }
+                }
+
+                function pressDown(e) {
+                    const r = emblem.getBoundingClientRect();
+                    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+                    const ny = -(((e.clientY - r.top) / r.height) * 2 - 1);
+                    sp.s.t = 0.9;
+                    sp.rx.t = -ny * 0.24;  // pressed at the top -> top tips away
+                    sp.ry.t = nx * 0.24;   // pressed at the right -> right tips away
+                }
+                function pressRelease() {
+                    sp.s.t = 1; sp.rx.t = 0; sp.ry.t = 0;  // springs back with overshoot
+                }
+                function clickHit(e) {
+                    sp.s.v += 0.07; // extra punch on release
+                    spawnBurst(pointerToWorld(e));
+                    try { if (navigator.vibrate) navigator.vibrate(14); } catch (err) {}
+                    try { playClickSound(); } catch (err) {}
+                }
+
+                // ---- Click glow: gold materials pulse with light, plus a soft halo around the emblem ----
+                const glowMats = [];
+                model.traverse((o) => {
+                    if (!o.isMesh || !o.material) return;
+                    (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+                        if (!m.isMeshStandardMaterial || glowMats.some((g) => g.m === m)) return;
+                        const isMetal = m.metalness > 0.3;
+                        m.emissive = new THREE.Color(isMetal ? 0xffc65c : 0xfff1d6);
+                        if (m.map) m.emissiveMap = m.map;
+                        m.emissiveIntensity = 0;
+                        m.needsUpdate = true;
+                        glowMats.push({ m, peak: isMetal ? 1.15 : 0.32 });
+                    });
+                });
+                const glowLight = new THREE.PointLight(0xffc766, 0, 7);
+                glowLight.position.set(0, 0.15, 1.8);
+                scene.add(glowLight);
+                let glowT = 1;
+                let lastGlowMs = performance.now();
+                let glowBaseFilter = '';
+                function triggerLogoGlow() {
+                    if (glowT >= 1) glowBaseFilter = getComputedStyle(emblem).filter;
+                    if (glowBaseFilter === 'none') glowBaseFilter = '';
+                    glowT = 0;
+                }
+                function updateLogoGlow(dt) {
+                    if (glowT >= 1) return;
+                    glowT = Math.min(1, glowT + dt / 1.25);
+                    const rise = 0.16;
+                    const level = glowT < rise ? glowT / rise : Math.pow(1 - (glowT - rise) / (1 - rise), 2);
+                    glowMats.forEach((g) => { g.m.emissiveIntensity = level * g.peak; });
+                    glowLight.intensity = level * 7;
+                    emblem.style.filter = glowT >= 1
+                        ? ''
+                        : `${glowBaseFilter} drop-shadow(0 0 ${(level * 30).toFixed(1)}px rgba(255, 200, 100, ${(level * 0.85).toFixed(2)}))`;
+                }
 
                 emblem.addEventListener('pointerdown', (e) => {
                     e.preventDefault();
@@ -2206,29 +2541,58 @@
                     logoDragStartY = e.clientY;
                     logoBaseRotY = logoTargetRotY;
                     emblem.setPointerCapture(e.pointerId);
+                    pressDown(e);
                 });
 
                 emblem.addEventListener('pointermove', (e) => {
                     if (!isDraggingLogo) return;
-                    logoTargetRotY = logoBaseRotY + (e.clientX - logoDragStartX) * 0.0085;
-                    logoTargetTiltX = THREE.MathUtils.clamp(-(e.clientY - logoDragStartY) * 0.0025, -0.49, 0.49);
+                    const dx = e.clientX - logoDragStartX;
+                    const dy = e.clientY - logoDragStartY;
+                    logoTargetRotY = logoBaseRotY + dx * 0.0085;
+                    if (Math.hypot(dx, dy) > 6) { sp.s.t = 0.97; sp.rx.t = 0; sp.ry.t = 0; } // dragging: relax the press
+                    logoTargetTiltX = THREE.MathUtils.clamp(-dy * 0.0025, -0.49, 0.49);
                 });
 
                 const releaseDrag = (e) => {
                     if (!isDraggingLogo) return;
                     isDraggingLogo = false;
+                    if (e.type === 'pointerup' && Math.hypot(e.clientX - logoDragStartX, e.clientY - logoDragStartY) < 6) {
+                        triggerLogoGlow();
+                        clickHit(e);
+                    }
+                    pressRelease();
                     logoTargetTiltX = 0;
                     try { emblem.releasePointerCapture(e.pointerId); } catch (err) {}
                 };
                 emblem.addEventListener('pointerup', releaseDrag);
                 emblem.addEventListener('pointercancel', releaseDrag);
+                emblem.addEventListener('lostpointercapture', releaseDrag);
 
+                const resizeObserver = new ResizeObserver(() => {
+                    const w = Math.max(1, emblem.clientWidth);
+                    const h = Math.max(1, emblem.clientHeight);
+                    renderer.setSize(w, h, false);
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                });
+                resizeObserver.observe(emblem);
+
+                const clock = new THREE.Clock();
                 function animateLogo() {
+                    const nowMs = performance.now();
+                    updateLogoGlow(Math.min(0.1, (nowMs - lastGlowMs) / 1000));
+                    updateBursts(Math.min(0.1, (nowMs - lastGlowMs) / 1000));
+                    stepSpring(sp.s); stepSpring(sp.rx); stepSpring(sp.ry);
+                    pressGroup.scale.setScalar(sp.s.x);
+                    pressGroup.rotation.x = sp.rx.x;
+                    pressGroup.rotation.y = sp.ry.x;
+                    lastGlowMs = nowMs;
                     if (!isDraggingLogo) logoTargetRotY += 0.00055;
                     logoRotY += (logoTargetRotY - logoRotY) * 0.12;
                     logoTiltX += (logoTargetTiltX - logoTiltX) * 0.12;
                     modelRoot.rotation.y = logoRotY;
                     modelRoot.rotation.x = logoTiltX;
+                    modelRoot.position.y = Math.sin(clock.getElapsedTime() * 0.65) * 0.008;
                     if (angleReadout) {
                         const degrees = ((Math.round(THREE.MathUtils.radToDeg(logoRotY)) % 360) + 360) % 360;
                         angleReadout.textContent = `Y: ${degrees}°`;
@@ -2238,12 +2602,17 @@
                 }
                 animateLogo();
             } catch (error) {
-                if (loading) loading.textContent = '3D Emblem Ready';
+                console.error('Maison Zoria GLB emblem could not be loaded:', error);
+                const reason = (error && error.message) ? error.message : 'Unable to load the GLB model';
+                if (loading) {
+                    loading.textContent = '3D emblem unavailable · ' + reason.slice(0, 48);
+                    loading.title = reason;
+                }
             }
         }
 
         // -------------------------------------------------------------
-        // SCROLL ASTROLABE & STARFIELD
+        // CELESTIAL SCROLL ASTROLABE PROGRESS & TIER INDICATOR
         // -------------------------------------------------------------
         function initScrollAstrolabe() {
             const fillEl = document.getElementById('astrolabe-fill');
@@ -2256,6 +2625,7 @@
                 const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
                 const progress = Math.max(0, Math.min(1, (window.scrollY || 0) / docHeight));
                 const pct = Math.round(progress * 100);
+
                 if (fillEl) fillEl.style.height = `${pct}%`;
                 if (starEl) starEl.style.top = `${pct}%`;
                 if (pctEl) pctEl.textContent = `${pct}%`;
@@ -2264,18 +2634,28 @@
                 const anchorY = (window.scrollY || 0) + window.innerHeight * 0.45;
                 sectionIds.forEach(id => {
                     const el = document.getElementById(id);
-                    if (el && el.offsetTop <= anchorY) activeId = id;
+                    if (el && el.offsetTop <= anchorY) {
+                        activeId = id;
+                    }
                 });
 
                 tierLinks.forEach(link => {
-                    link.classList.toggle('text-gold', link.dataset.tier === activeId);
-                    link.classList.toggle('bg-gold/15', link.dataset.tier === activeId);
+                    if (link.dataset.tier === activeId) {
+                        link.classList.add('text-gold', 'bg-gold/15');
+                    } else {
+                        link.classList.remove('text-gold', 'bg-gold/15');
+                    }
                 });
             }
+
             window.addEventListener('scroll', updateAstrolabe, { passive: true });
+            window.addEventListener('resize', updateAstrolabe);
             updateAstrolabe();
         }
 
+        // -------------------------------------------------------------
+        // COSMIC + WINTER SOLSTICE ATMOSPHERE: NEBULA + SNOWFALL + CONSTELLATION TRAIL
+        // -------------------------------------------------------------
         function initCosmicStarfield() {
             const canvas = document.getElementById('cosmic-canvas');
             const trailCanvas = document.getElementById('starlight-trail-canvas');
@@ -2283,45 +2663,362 @@
 
             const ctx = canvas.getContext('2d');
             const trailCtx = trailCanvas.getContext('2d');
-            let width = window.innerWidth, height = window.innerHeight;
+
+            let width = 0;
+            let height = 0;
+            let scrollY = window.scrollY || 0;
+            let targetScrollY = scrollY;
+            let scrollVelocity = 0;
+            let mouseX = -9999;
+            let mouseY = -9999;
+            let normMouseX = 0;
+            let normMouseY = 0;
+            let targetNormX = 0;
+            let targetNormY = 0;
+
+            const stardustTrail = [];
 
             function resize() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth; height = window.innerHeight;
-                canvas.width = width * dpr; canvas.height = height * dpr;
+                width = window.innerWidth;
+                height = window.innerHeight;
+
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                trailCanvas.width = width * dpr; trailCanvas.height = height * dpr;
+
+                trailCanvas.width = width * dpr;
+                trailCanvas.height = height * dpr;
                 trailCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
+
             window.addEventListener('resize', resize);
+            window.addEventListener('scroll', () => {
+                const nextY = window.scrollY || 0;
+                scrollVelocity = Math.min(28, Math.max(scrollVelocity, Math.abs(nextY - targetScrollY)));
+                targetScrollY = nextY;
+            }, { passive: true });
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                targetNormX = (e.clientX / Math.max(1, width) - 0.5) * 2;
+                targetNormY = (e.clientY / Math.max(1, height) - 0.5) * 2;
+
+                for (let i = 0; i < 2; i++) {
+                    stardustTrail.push({
+                        x: e.clientX + (Math.random() - 0.5) * 10,
+                        y: e.clientY + (Math.random() - 0.5) * 10,
+                        vx: (Math.random() - 0.5) * 0.9,
+                        vy: (Math.random() - 0.5) * 0.9 - 0.35,
+                        r: Math.random() * 2.1 + 0.7,
+                        alpha: 0.9,
+                        decay: 0.025 + Math.random() * 0.015,
+                        isGold: Math.random() < 0.78
+                    });
+                }
+                if (stardustTrail.length > 130) {
+                    stardustTrail.splice(0, stardustTrail.length - 130);
+                }
+            }, { passive: true });
+
             resize();
 
-            const stars = Array.from({ length: 160 }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 1.6 + 0.4,
-                alpha: Math.random() * 0.65 + 0.2,
-                speed: Math.random() * 0.02 + 0.006,
-                offset: Math.random() * Math.PI * 2,
-                isGold: Math.random() < 0.45
-            }));
+            // Seamless Midnight Azure, Winter Gold & Subtle Burgundy Nocturne Nebulae
+            const nebulae = [
+                { rx: 0.25, ry: 0.22, radius: 440, color: 'rgba(34, 58, 128, 0.22)', speed: 0.00018, phase: 0 },
+                { rx: 0.78, ry: 0.35, radius: 500, color: 'rgba(138, 102, 30, 0.16)', speed: 0.00014, phase: 2.1 },
+                { rx: 0.52, ry: 0.72, radius: 540, color: 'rgba(24, 45, 102, 0.24)', speed: 0.00016, phase: 4.2 },
+                { rx: 0.18, ry: 0.82, radius: 400, color: 'rgba(148, 36, 54, 0.10)', speed: 0.00021, phase: 1.3 }
+            ];
+
+            const starCount = Math.min(260, Math.floor((width * height) / 6500));
+            const stars = [];
+            for (let i = 0; i < starCount; i++) {
+                const depth = Math.random();
+                const isGold = Math.random() < 0.42;
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    depth,
+                    radius: depth * 1.9 + 0.35,
+                    baseAlpha: depth * 0.68 + 0.2,
+                    twinkleSpeed: Math.random() * 0.025 + 0.008,
+                    twinkleOffset: Math.random() * Math.PI * 2,
+                    driftX: (Math.random() - 0.5) * (0.08 + depth * 0.18),
+                    driftY: -(0.05 + depth * 0.22),
+                    isGold,
+                    hasFlare: depth > 0.84 && Math.random() < 0.45
+                });
+            }
+
+            // Gentle Holiday Snowflakes & Frost Crystals integrated into the cosmic field
+            const snowCount = Math.min(72, Math.floor(width / 22));
+            const snowflakes = [];
+            for (let i = 0; i < snowCount; i++) {
+                const layer = Math.random();
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: layer * 2.2 + 0.9,
+                    fallSpeed: layer * 0.55 + 0.28,
+                    swayAmp: layer * 14 + 5,
+                    swaySpeed: Math.random() * 0.015 + 0.006,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: layer * 0.38 + 0.16,
+                    isCrystal: layer > 0.78
+                });
+            }
+
+            let astrolabeAngle = 0;
+            const shootingStars = [];
+            function spawnShootingStar() {
+                if (shootingStars.length >= 2) return;
+                const startX = Math.random() * width * 0.85;
+                const startY = Math.random() * height * 0.45;
+                const angle = Math.PI / 5 + (Math.random() - 0.5) * 0.25;
+                const speed = 9 + Math.random() * 6;
+                shootingStars.push({
+                    x: startX,
+                    y: startY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    length: 120 + Math.random() * 90,
+                    life: 1,
+                    decay: 0.016 + Math.random() * 0.01
+                });
+            }
 
             let tick = 0;
-            function render() {
-                tick++;
+            function renderFrame() {
+                tick += 1;
+                scrollY += (targetScrollY - scrollY) * 0.08;
+                scrollVelocity *= 0.88;
+                normMouseX += (targetNormX - normMouseX) * 0.05;
+                normMouseY += (targetNormY - normMouseY) * 0.05;
+
                 ctx.clearRect(0, 0, width, height);
-                stars.forEach(s => {
-                    const a = s.alpha * (0.65 + 0.35 * Math.sin(tick * s.speed + s.offset));
-                    ctx.fillStyle = s.isGold ? `rgba(240, 210, 120, ${a})` : `rgba(225, 238, 255, ${a})`;
+                trailCtx.clearRect(0, 0, width, height);
+
+                // 1. Drifting Deep Nebulae
+                nebulae.forEach((n) => {
+                    const breath = 1 + 0.08 * Math.sin(tick * 0.006 + n.phase);
+                    const cx = width * n.rx + Math.sin(tick * n.speed + n.phase) * 55 - normMouseX * 18;
+                    const cy = ((height * n.ry - scrollY * 0.08 + Math.cos(tick * n.speed + n.phase) * 40) % (height + n.radius * 2));
+                    const wrappedY = cy < -n.radius ? cy + height + n.radius * 2 : cy;
+
+                    const grad = ctx.createRadialGradient(cx, wrappedY, 0, cx, wrappedY, n.radius * breath);
+                    grad.addColorStop(0, n.color);
+                    grad.addColorStop(1, 'rgba(2, 3, 8, 0)');
+                    ctx.fillStyle = grad;
                     ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.arc(cx, wrappedY, n.radius * breath, 0, Math.PI * 2);
                     ctx.fill();
                 });
-                requestAnimationFrame(render);
+
+                // 2. Rotating Celestial Astrolabe Orbit
+                astrolabeAngle += 0.00045;
+                const orbitX = width * 0.5 - normMouseX * 14;
+                const orbitY = height * 0.48 - (scrollY * 0.04) % 120 - normMouseY * 14;
+                const orbitRadius = Math.min(width, height) * 0.42;
+
+                ctx.save();
+                ctx.translate(orbitX, orbitY);
+                ctx.rotate(astrolabeAngle);
+                ctx.strokeStyle = 'rgba(240, 210, 120, 0.07)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(0, 0, orbitRadius, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.setLineDash([4, 14]);
+                ctx.strokeStyle = 'rgba(180, 210, 255, 0.06)';
+                ctx.beginPath();
+                ctx.arc(0, 0, orbitRadius * 0.72, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+
+                // 3. Multi-Layer Parallax Stars + Warp Streaks + Constellation Web near Cursor
+                const nearbyStars = [];
+                stars.forEach((s) => {
+                    s.x += s.driftX;
+                    s.y += s.driftY;
+
+                    if (s.x < -10) s.x = width + 10;
+                    if (s.x > width + 10) s.x = -10;
+                    if (s.y < -10) s.y = height + 10;
+                    if (s.y > height + 10) s.y = -10;
+
+                    const parallaxY = ((s.y - scrollY * (0.06 + s.depth * 0.24)) % height + height) % height;
+                    const parallaxX = ((s.x - normMouseX * (6 + s.depth * 22)) % width + width) % width;
+
+                    const twinkle = 0.65 + 0.35 * Math.sin(tick * s.twinkleSpeed + s.twinkleOffset);
+                    const alpha = Math.min(1, s.baseAlpha * twinkle);
+
+                    if (scrollVelocity > 1.5 && s.depth > 0.35) {
+                        const streakLen = Math.min(36, scrollVelocity * (0.5 + s.depth * 1.1));
+                        ctx.strokeStyle = s.isGold
+                            ? `rgba(240, 210, 120, ${alpha * 0.45})`
+                            : `rgba(215, 230, 255, ${alpha * 0.35})`;
+                        ctx.lineWidth = s.radius * 0.85;
+                        ctx.beginPath();
+                        ctx.moveTo(parallaxX, parallaxY);
+                        ctx.lineTo(parallaxX, parallaxY - streakLen);
+                        ctx.stroke();
+                    }
+
+                    ctx.fillStyle = s.isGold
+                        ? `rgba(240, 210, 120, ${alpha})`
+                        : `rgba(225, 238, 255, ${alpha * 0.92})`;
+
+                    ctx.beginPath();
+                    ctx.arc(parallaxX, parallaxY, s.radius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (s.hasFlare) {
+                        const flareLen = s.radius * 5.2 * twinkle;
+                        ctx.strokeStyle = s.isGold
+                            ? `rgba(251, 240, 185, ${alpha * 0.55})`
+                            : `rgba(225, 238, 255, ${alpha * 0.45})`;
+                        ctx.lineWidth = 0.75;
+                        ctx.beginPath();
+                        ctx.moveTo(parallaxX - flareLen, parallaxY);
+                        ctx.lineTo(parallaxX + flareLen, parallaxY);
+                        ctx.moveTo(parallaxX, parallaxY - flareLen);
+                        ctx.lineTo(parallaxX, parallaxY + flareLen);
+                        ctx.stroke();
+                    }
+
+                    const dist = Math.hypot(parallaxX - mouseX, parallaxY - mouseY);
+                    if (dist < 145) {
+                        nearbyStars.push({ x: parallaxX, y: parallaxY, dist });
+                    }
+                });
+
+                // 4. Subtle Drifting Holiday Snowflakes
+                snowflakes.forEach((fl) => {
+                    fl.y += fl.fallSpeed;
+                    fl.phase += fl.swaySpeed;
+                    if (fl.y > height + 12) {
+                        fl.y = -12;
+                        fl.x = Math.random() * width;
+                    }
+                    const drawX = (fl.x + Math.sin(fl.phase) * fl.swayAmp - normMouseX * 8 + width) % width;
+                    const drawY = fl.y;
+
+                    ctx.fillStyle = `rgba(248, 250, 255, ${fl.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(drawX, drawY, fl.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (fl.isCrystal) {
+                        ctx.strokeStyle = `rgba(251, 240, 185, ${fl.alpha * 0.7})`;
+                        ctx.lineWidth = 0.6;
+                        const arm = fl.r * 2.2;
+                        ctx.beginPath();
+                        ctx.moveTo(drawX - arm, drawY);
+                        ctx.lineTo(drawX + arm, drawY);
+                        ctx.moveTo(drawX, drawY - arm);
+                        ctx.lineTo(drawX, drawY + arm);
+                        ctx.stroke();
+                    }
+                });
+
+                // 5. Constellation lines connecting cursor to nearby stars & between close stars
+                if (mouseX >= 0 && mouseY >= 0 && nearbyStars.length > 0) {
+                    nearbyStars.sort((a, b) => a.dist - b.dist);
+                    const capped = nearbyStars.slice(0, 7);
+                    capped.forEach((st) => {
+                        const strength = 1 - st.dist / 145;
+                        trailCtx.strokeStyle = `rgba(240, 210, 120, ${strength * 0.42})`;
+                        trailCtx.lineWidth = 0.85;
+                        trailCtx.beginPath();
+                        trailCtx.moveTo(mouseX, mouseY);
+                        trailCtx.lineTo(st.x, st.y);
+                        trailCtx.stroke();
+                    });
+
+                    for (let i = 0; i < capped.length; i++) {
+                        for (let j = i + 1; j < capped.length; j++) {
+                            const d = Math.hypot(capped[i].x - capped[j].x, capped[i].y - capped[j].y);
+                            if (d < 95) {
+                                trailCtx.strokeStyle = `rgba(240, 210, 120, ${(1 - d / 95) * 0.22})`;
+                                trailCtx.lineWidth = 0.65;
+                                trailCtx.beginPath();
+                                trailCtx.moveTo(capped[i].x, capped[i].y);
+                                trailCtx.lineTo(capped[j].x, capped[j].y);
+                                trailCtx.stroke();
+                            }
+                        }
+                    }
+
+                    trailCtx.strokeStyle = 'rgba(240, 210, 120, 0.55)';
+                    trailCtx.lineWidth = 1;
+                    trailCtx.beginPath();
+                    trailCtx.arc(mouseX, mouseY, 11, 0, Math.PI * 2);
+                    trailCtx.stroke();
+                }
+
+                // 6. Stardust Cursor Trail
+                for (let i = stardustTrail.length - 1; i >= 0; i--) {
+                    const p = stardustTrail[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= p.decay;
+                    if (p.alpha <= 0) {
+                        stardustTrail.splice(i, 1);
+                        continue;
+                    }
+                    trailCtx.fillStyle = p.isGold
+                        ? `rgba(251, 240, 185, ${p.alpha})`
+                        : `rgba(210, 232, 255, ${p.alpha * 0.85})`;
+                    trailCtx.beginPath();
+                    trailCtx.arc(p.x, p.y, p.r * p.alpha + 0.3, 0, Math.PI * 2);
+                    trailCtx.fill();
+                }
+
+                // 7. Shooting Stars
+                if (Math.random() < 0.008) {
+                    spawnShootingStar();
+                }
+
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    st.x += st.vx;
+                    st.y += st.vy;
+                    st.life -= st.decay;
+
+                    if (st.life <= 0) {
+                        shootingStars.splice(i, 1);
+                        continue;
+                    }
+
+                    const norm = Math.hypot(st.vx, st.vy);
+                    const tailX = st.x - (st.vx / norm) * st.length;
+                    const tailY = st.y - (st.vy / norm) * st.length;
+
+                    const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+                    grad.addColorStop(0, `rgba(255, 246, 214, ${st.life * 0.9})`);
+                    grad.addColorStop(0.35, `rgba(240, 210, 120, ${st.life * 0.45})`);
+                    grad.addColorStop(1, 'rgba(240, 210, 120, 0)');
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(tailX, tailY);
+                    ctx.stroke();
+                }
+
+                requestAnimationFrame(renderFrame);
             }
-            render();
+
+            renderFrame();
         }
 
+        // -------------------------------------------------------------
+        // INIT ON WINDOW LOAD
+        // -------------------------------------------------------------
         window.onload = function() {
             renderProducts();
             updateVaultUI();
@@ -2329,9 +3026,19 @@
             init3DLogoController();
             initScrollAstrolabe();
             bind3DTiltCards();
+            initLocalization();
             updateDailyUrgencyBanner();
             setInterval(updateDailyUrgencyBanner, 1000);
         };
     </script>
+
+    <script>
+        function googleTranslateElementInit() {
+            try {
+                new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+            } catch (e) {}
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
