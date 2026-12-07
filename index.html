@@ -2382,6 +2382,43 @@
                 }
                 window.flipLogo180 = flipLogo180;
 
+                // ---- Click glow: gold materials pulse with light, plus a soft halo around the emblem ----
+                const glowMats = [];
+                model.traverse((o) => {
+                    if (!o.isMesh || !o.material) return;
+                    (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+                        if (!m.isMeshStandardMaterial || glowMats.some((g) => g.m === m)) return;
+                        const isMetal = m.metalness > 0.3;
+                        m.emissive = new THREE.Color(isMetal ? 0xffc65c : 0xfff1d6);
+                        if (m.map) m.emissiveMap = m.map;
+                        m.emissiveIntensity = 0;
+                        m.needsUpdate = true;
+                        glowMats.push({ m, peak: isMetal ? 1.15 : 0.32 });
+                    });
+                });
+                const glowLight = new THREE.PointLight(0xffc766, 0, 7);
+                glowLight.position.set(0, 0.15, 1.8);
+                scene.add(glowLight);
+                let glowT = 1;
+                let lastGlowMs = performance.now();
+                let glowBaseFilter = '';
+                function triggerLogoGlow() {
+                    if (glowT >= 1) glowBaseFilter = getComputedStyle(emblem).filter;
+                    if (glowBaseFilter === 'none') glowBaseFilter = '';
+                    glowT = 0;
+                }
+                function updateLogoGlow(dt) {
+                    if (glowT >= 1) return;
+                    glowT = Math.min(1, glowT + dt / 1.25);
+                    const rise = 0.16;
+                    const level = glowT < rise ? glowT / rise : Math.pow(1 - (glowT - rise) / (1 - rise), 2);
+                    glowMats.forEach((g) => { g.m.emissiveIntensity = level * g.peak; });
+                    glowLight.intensity = level * 7;
+                    emblem.style.filter = glowT >= 1
+                        ? ''
+                        : `${glowBaseFilter} drop-shadow(0 0 ${(level * 30).toFixed(1)}px rgba(255, 200, 100, ${(level * 0.85).toFixed(2)}))`;
+                }
+
                 emblem.addEventListener('pointerdown', (e) => {
                     e.preventDefault();
                     isDraggingLogo = true;
@@ -2402,6 +2439,9 @@
                 const releaseDrag = (e) => {
                     if (!isDraggingLogo) return;
                     isDraggingLogo = false;
+                    if (e.type === 'pointerup' && Math.hypot(e.clientX - logoDragStartX, e.clientY - logoDragStartY) < 6) {
+                        triggerLogoGlow();
+                    }
                     logoTargetTiltX = 0;
                     try { emblem.releasePointerCapture(e.pointerId); } catch (err) {}
                 };
@@ -2420,6 +2460,9 @@
 
                 const clock = new THREE.Clock();
                 function animateLogo() {
+                    const nowMs = performance.now();
+                    updateLogoGlow(Math.min(0.1, (nowMs - lastGlowMs) / 1000));
+                    lastGlowMs = nowMs;
                     if (!isDraggingLogo) logoTargetRotY += 0.00055;
                     logoRotY += (logoTargetRotY - logoRotY) * 0.12;
                     logoTiltX += (logoTargetTiltX - logoTiltX) * 0.12;
