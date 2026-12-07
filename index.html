@@ -2299,10 +2299,60 @@
                 scene.add(modelRoot);
 
                 const loader = new GLTFLoader();
-                const glbUrl = new URL('./mz_badge.glb', document.baseURI).href;
-                const gltf = await loader.loadAsync(glbUrl);
+
+                // Support compressed GLB exports (Draco / Meshopt) — harmless if the file isn't compressed.
+                try {
+                    const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js');
+                    const draco = new DRACOLoader();
+                    draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+                    loader.setDRACOLoader(draco);
+                } catch (e) { console.warn('Draco decoder unavailable:', e); }
+                try {
+                    const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
+                    loader.setMeshoptDecoder(MeshoptDecoder);
+                } catch (e) { console.warn('Meshopt decoder unavailable:', e); }
+
+                // Fetch the GLB ourselves so a 404 / Git-LFS pointer / HTML error page gives a clear message.
+                const glbCandidates = [
+                    new URL('./mz_badge.glb', document.baseURI).href,
+                    'https://raw.githubusercontent.com/minzhihaibao-dev/Maison-Zoria-/main/mz_badge.glb'
+                ];
+                let gltf = null, glbError = null;
+                for (const url of glbCandidates) {
+                    try {
+                        const res = await fetch(url, { cache: 'no-cache' });
+                        if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url);
+                        const buf = await res.arrayBuffer();
+                        if (new TextDecoder().decode(buf.slice(0, 4)) !== 'glTF') {
+                            throw new Error('Not a valid GLB (404 page or Git LFS pointer?) at ' + url);
+                        }
+                        gltf = await loader.parseAsync(buf, url.substring(0, url.lastIndexOf('/') + 1));
+                        break;
+                    } catch (e) {
+                        glbError = e;
+                        console.warn('GLB load attempt failed:', e);
+                    }
+                }
+                if (!gltf) throw glbError || new Error('GLB could not be loaded');
                 const model = gltf.scene;
                 modelRoot.add(model);
+
+                // Metallic materials render black without an environment map on this dark page.
+                try {
+                    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+                    const pmrem = new THREE.PMREMGenerator(renderer);
+                    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+                    model.traverse((o) => {
+                        if (!o.isMesh || !o.material) return;
+                        (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+                            if (m.isMeshStandardMaterial && m.metalness > 0.3 && !m.envMap) {
+                                m.envMap = envTex;
+                                m.envMapIntensity = 1.0;
+                                m.needsUpdate = true;
+                            }
+                        });
+                    });
+                } catch (e) { console.warn('Environment lighting unavailable:', e); }
 
                 // Center the imported asset while preserving its source geometry and proportions.
                 const bounds = new THREE.Box3().setFromObject(model);
@@ -2383,9 +2433,11 @@
                 animateLogo();
             } catch (error) {
                 console.error('Maison Zoria GLB emblem could not be loaded:', error);
-                if (loading) loading.textContent = '3D emblem unavailable';
-                if (loading) loading.title = (error && error.message) ? error.message : 'Unable to load the GLB model';
-                if (loading) loading.title = (error && error.message) ? error.message : 'Unable to load the GLB model';
+                const reason = (error && error.message) ? error.message : 'Unable to load the GLB model';
+                if (loading) {
+                    loading.textContent = '3D emblem unavailable · ' + reason.slice(0, 48);
+                    loading.title = reason;
+                }
             }
         }
 
