@@ -2358,9 +2358,12 @@
                 const bounds = new THREE.Box3().setFromObject(model);
                 const center = bounds.getCenter(new THREE.Vector3());
                 const size = bounds.getSize(new THREE.Vector3());
-                model.position.sub(center);
-                const maxDim = Math.max(size.x, size.y, size.z) || 1;
-                model.scale.setScalar(1.72 / maxDim);
+                // Scale first, then offset by the SCALED center, so the badge sits exactly at the origin
+                // (the old order left it ~1.4 units toward the camera, which made it huge and cropped).
+                const maxDim = Math.max(size.x, size.y) || 1;
+                const fitScale = 1.46 / maxDim;
+                model.scale.setScalar(fitScale);
+                model.position.copy(center).multiplyScalar(-fitScale);
 
                 if (loading) loading.classList.add('is-hidden');
 
@@ -2422,7 +2425,7 @@
                     logoTiltX += (logoTargetTiltX - logoTiltX) * 0.12;
                     modelRoot.rotation.y = logoRotY;
                     modelRoot.rotation.x = logoTiltX;
-                    modelRoot.position.y = -0.22 + Math.sin(clock.getElapsedTime() * 0.65) * 0.008;
+                    modelRoot.position.y = Math.sin(clock.getElapsedTime() * 0.65) * 0.008;
                     if (angleReadout) {
                         const degrees = ((Math.round(THREE.MathUtils.radToDeg(logoRotY)) % 360) + 360) % 360;
                         angleReadout.textContent = `Y: ${degrees}°`;
